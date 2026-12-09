@@ -102,7 +102,7 @@ function mr_admin_update_user(array $user, array $in): array
 
   mr_admin_user_update((int) $user['user_id'], $first, $last, $email, $phone);
   if ((int) $user['user_id'] === $_SESSION['user_id']) {
-    $_SESSION['name'] = $first;
+    [$_SESSION['name'], $_SESSION['surname']] = [$first, $last];
   }
   return mr_admin_done("$first $last's details were updated.");
 }
