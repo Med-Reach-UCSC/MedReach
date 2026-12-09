@@ -132,6 +132,7 @@ function mr_log_in(array $user): never
   $_SESSION['user_id'] = (int) $user['user_id'];
   $_SESSION['role']    = $user['role'];
   $_SESSION['name']    = $user['first_name'];
+  $_SESSION['surname'] = $user['last_name'];
   $_SESSION['expires_at'] = time() + MR_SESSION_TTL;
   mr_redirect(MR_ROLE_HOME[$user['role']]);
 }

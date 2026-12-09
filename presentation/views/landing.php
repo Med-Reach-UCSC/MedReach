@@ -1,359 +1,145 @@
 <?php
-$title = 'MedReach — Prescription Fulfillment &amp; Medicine Delivery';
-$charts = true;
+$title = 'MedReach — Prescriptions filled by the nearest pharmacy';
+$site = true;
+$mr_img = 'presentation/assets/images/scenes/';
 ?>
-  <?php require __DIR__ . '/partials/nav.php'; ?>
-
-  <div class="mr-page">
-    <main>
-
-      <section class="mr-hero">
-        <div class="mr-hero__banner">
-          <div class="mr-hero__content">
-            <span class="mr-badge mr-badge--pill">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/shield.png" alt="">
-              Intelligent Logistics
-            </span>
-            <h1>Your prescription, fulfilled and <span class="mr-text-accent">delivered</span></h1>
-            <p>MedReach connects patients, pharmacies, and couriers to ensure rapid, reliable medication access.</p>
-            <div class="mr-hero__actions">
-              <a class="mr-btn mr-btn--primary" href="sign-up.php">Get Started</a>
-              <a href="#platform" class="mr-btn mr-btn--ghost">See how it works</a>
-            </div>
-          </div>
-
-          <div class="mr-hero__preview">
-            <div class="mr-card mr-tracking-card">
-              <div class="mr-tracking-card__head">
-                <div>
-                  <span class="mr-eyebrow mr-eyebrow--mono">Order #ORD-9241</span>
-                  <h3>Delivery Tracking</h3>
-                </div>
-                <span class="mr-badge mr-badge--info">In Transit</span>
-              </div>
-              <ol class="mr-timeline">
-                <li class="mr-timeline__step">
-                  <span class="mr-timeline__time">09:41</span>
-                  <strong>Prescription Verified</strong>
-                  <small>City Health Pharmacy</small>
-                </li>
-                <li class="mr-timeline__step">
-                  <span class="mr-timeline__time">10:15</span>
-                  <strong>Picked Up</strong>
-                  <small>Courier assigned: Michael T.</small>
-                </li>
-                <li class="mr-timeline__step mr-timeline__step--active">
-                  <span class="mr-timeline__time">10:42</span>
-                  <strong>Out for Delivery</strong>
-                  <small>Arriving in approx. 12 mins</small>
-                </li>
-              </ol>
-            </div>
-
-            <div class="mr-card mr-request-card">
-              <div class="mr-request-card__head">
-                <span class="mr-icon-badge mr-icon-badge--accent">
-                  <img src="presentation/assets/images/icons/filled/dd8e1c/pill.png" alt="">
-                </span>
-                <div>
-                  <span class="mr-eyebrow mr-eyebrow--accent">New Request</span>
-                  <h4>Amoxicillin 500mg</h4>
-                </div>
-              </div>
-              <div class="mr-request-card__actions">
-                <button type="button" class="mr-btn mr-btn--muted mr-btn--sm" data-toast="Demo: declined — the request forwards to the next-closest pharmacy.">Decline</button>
-                <button type="button" class="mr-btn mr-btn--dark mr-btn--sm" data-toast="Demo: accepted — the patient is notified.">Accept</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="mr-card mr-stats">
-        <div class="mr-stat"><strong>240+</strong><span>Pharmacies</span></div>
-        <div class="mr-stat"><strong>&lt;5m</strong><span>Avg Response</span></div>
-        <div class="mr-stat"><strong>500k+</strong><span>Orders Delivered</span></div>
-        <div class="mr-stat"><strong>40+</strong><span>Cities Active</span></div>
-      </section>
-
-      <section id="solutions" class="mr-section mr-section--center">
-        <h2>Built for everyone</h2>
-        <p class="mr-section__lede">One platform, tuned to what each person in the delivery chain actually needs to do.</p>
-        <div class="mr-roles">
-          <article class="mr-role-card mr-role-card--highlight">
-            <span class="mr-role-icon">
-              <img src="presentation/assets/images/icons/filled/2b1fd6/user.png" alt="">
-            </span>
-            <h3>Patient</h3>
-            <p>Upload prescriptions easily and track delivery to your door.</p>
-          </article>
-          <article class="mr-role-card">
-            <span class="mr-role-icon">
-              <img src="presentation/assets/images/icons/filled/454655/family.png" alt="">
-            </span>
-            <h3>Guardian</h3>
-            <p>Manage medications for dependents from a single interface.</p>
-          </article>
-          <article class="mr-role-card">
-            <span class="mr-role-icon">
-              <img src="presentation/assets/images/icons/filled/1f9d6b/pharmacy-shop.png" alt="">
-            </span>
-            <h3>Pharmacist</h3>
-            <p>Receive orders directly, verify instantly, and boost fulfillment.</p>
-          </article>
-          <article class="mr-role-card">
-            <span class="mr-role-icon">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/scooter.png" alt="">
-            </span>
-            <h3>Delivery Partner</h3>
-            <p>Optimized routing for swift and secure medical deliveries.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="network" class="mr-section">
-        <h2>Pharmacy Network</h2>
-        <p class="mr-section__lede">Partner pharmacies onboarded this year, by quarter.</p>
-        <div class="mr-card mr-network">
-          <div>
-            <h3>Network Growth</h3>
-            <p>240 partner pharmacies now cover 40+ cities.</p>
-            <canvas id="mr-network-chart" height="160" role="img" aria-label="Partner pharmacies onboarded by quarter: 60 in Q1, 140 in Q2, 190 in Q3, 240 in Q4"></canvas>
-          </div>
-          <div>
-            <h3>Top Partner Pharmacies</h3>
-            <ul class="mr-pharmacy-list">
-              <li>
-                <div>
-                  <strong>City Health Pharmacy</strong>
-                  <small>Kollupitiya • 0.8 km</small>
-                </div>
-                <span class="mr-badge mr-badge--success">Active</span>
-              </li>
-              <li>
-                <div>
-                  <strong>CarePlus Meds</strong>
-                  <small>Wellawatte • 1.9 km</small>
-                </div>
-                <span class="mr-badge mr-badge--success">Active</span>
-              </li>
-              <li>
-                <div>
-                  <strong>Sunrise Pharmacy</strong>
-                  <small>Nugegoda • 4.8 km</small>
-                </div>
-                <span class="mr-badge mr-badge--success">Active</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="platform" class="mr-section">
-        <h2>Intelligent fulfillment</h2>
-        <p class="mr-section__lede">The routing engine handles the logistics most delivery apps still leave to a phone call.</p>
-        <div class="mr-features">
-          <article class="mr-feature mr-feature--tall">
-            <span class="mr-feature-icon mr-feature-icon--primary">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/flow-chart.png" alt="">
-            </span>
-            <h3>Smart Split-Routing</h3>
-            <p>No fixed lead pharmacy — each item in a multi-item prescription routes independently to the nearest registered pharmacy that can fill it. A pharmacy that can't fulfill in time is skipped automatically and the item forwards to the next-closest option.</p>
-            <div class="mr-route-diagram">
-              <div class="mr-route-diagram__stop">
-                <span class="mr-route-diagram__icon">
-                  <img src="presentation/assets/images/icons/filled/2d3fd7/pill.png" alt="">
-                </span>
-                <small>Prescription</small>
-              </div>
-              <i class="mr-route-diagram__line"></i>
-              <div class="mr-route-diagram__stop">
-                <span class="mr-route-diagram__icon">
-                  <img src="presentation/assets/images/icons/filled/1f9d6b/pharmacy-shop.png" alt="">
-                </span>
-                <small>City Health</small>
-              </div>
-              <i class="mr-route-diagram__line"></i>
-              <div class="mr-route-diagram__stop">
-                <span class="mr-route-diagram__icon">
-                  <img src="presentation/assets/images/icons/filled/1f9d6b/pharmacy-shop.png" alt="">
-                </span>
-                <small>CarePlus Meds</small>
-              </div>
-              <i class="mr-route-diagram__line"></i>
-              <div class="mr-route-diagram__stop">
-                <span class="mr-route-diagram__icon">
-                  <img src="presentation/assets/images/icons/filled/1f9d6b/home.png" alt="">
-                </span>
-                <small>Delivered</small>
-              </div>
-            </div>
-            <div class="mr-route-tags">
-              <span class="mr-badge mr-badge--pill">No phone calls needed</span>
-              <span class="mr-badge mr-badge--pill">Re-routes instantly</span>
-            </div>
-            <p class="mr-feature-note">2 items split across 2 nearby pharmacies — both accepted in under a minute.</p>
-          </article>
-
-          <article class="mr-feature">
-            <span class="mr-feature-icon mr-feature-icon--primary">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/redo.png" alt="">
-            </span>
-            <h4>Auto-Forwarding</h4>
-            <p>A pharmacy that declines or misses the response window is skipped automatically.</p>
-            <div class="mr-forward-demo">
-              <span class="mr-forward-demo__stop mr-forward-demo__stop--declined">Sunrise Pharmacy</span>
-              <span class="mr-forward-demo__arrow">&rarr;</span>
-              <span class="mr-forward-demo__stop mr-forward-demo__stop--accepted">CarePlus Meds</span>
-            </div>
-          </article>
-
-          <article class="mr-feature">
-            <span class="mr-feature-icon">
-              <img src="presentation/assets/images/icons/filled/1f9d6b/exchange.png" alt="">
-            </span>
-            <h4>1-Tap Substitution</h4>
-            <p>The pharmacist proposes an equivalent; the patient or guardian approves with a single tap.</p>
-            <div class="mr-swap-demo">
-              <span class="mr-swap-demo__old">Panadol 500mg</span>
-              <span class="mr-swap-demo__new">Paracetamol (Generic) <em>Suggested</em></span>
-            </div>
-          </article>
-
-          <article class="mr-feature">
-            <span class="mr-feature-icon mr-feature-icon--accent">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/cash.png" alt="">
-            </span>
-            <h4>Cash on Delivery</h4>
-            <p>Pay the courier in cash when the order reaches your door, or choose card at checkout.</p>
-            <div class="mr-receipt-demo-group">
-              <div class="mr-receipt-demo">
-                <span>Order total</span>
-                <strong>LKR 2,450</strong>
-              </div>
-              <div class="mr-receipt-demo">
-                <span>Payment method</span>
-                <strong>Cash on Delivery</strong>
-              </div>
-            </div>
-          </article>
-
-          <article class="mr-feature">
-            <span class="mr-feature-icon mr-feature-icon--primary">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/checklist.png" alt="">
-            </span>
-            <h4>Order Tracking</h4>
-            <p>Plain-language status updates from verification to your door — no maps required.</p>
-            <ul class="mr-status-demo">
-              <li class="mr-status-demo--done">Verified</li>
-              <li class="mr-status-demo--done">Picked up</li>
-              <li>Out for delivery</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="mr-section mr-section--center">
-        <h2>What our users say</h2>
-        <p class="mr-section__lede">Feedback from the people relying on MedReach every day.</p>
-        <div class="mr-testimonials">
-          <blockquote class="mr-card mr-testimonial">
-            <div class="mr-testimonial__stars">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-            </div>
-            <p>"MedReach completely changed how I get my prescriptions. It's incredibly fast and tracking gives me peace of mind."</p>
-            <footer>
-              <span class="mr-avatar">SJ</span>
-              <div>
-                <strong>Sarah J.</strong>
-                <small>Patient</small>
-              </div>
-            </footer>
-          </blockquote>
-
-          <blockquote class="mr-card mr-testimonial">
-            <div class="mr-testimonial__stars">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-            </div>
-            <p>"As a pharmacist, the interface is seamless. We can process requests much faster and focus on patient care."</p>
-            <footer>
-              <span class="mr-avatar">DR</span>
-              <div>
-                <strong>David R.</strong>
-                <small>Pharmacist</small>
-              </div>
-            </footer>
-          </blockquote>
-
-          <blockquote class="mr-card mr-testimonial">
-            <div class="mr-testimonial__stars">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
-            </div>
-            <p>"Managing my parents' medication used to be a headache. Now it's a few taps on my phone."</p>
-            <footer>
-              <span class="mr-avatar">MK</span>
-              <div>
-                <strong>Maria K.</strong>
-                <small>Guardian</small>
-              </div>
-            </footer>
-          </blockquote>
-        </div>
-      </section>
-
-      <section class="mr-section mr-section--center">
-        <h2>Frequently Asked Questions</h2>
-        <p class="mr-section__lede">What people ask before their first order.</p>
-        <div class="mr-card mr-faq">
-          <details>
-            <summary>How secure is my medical data?</summary>
-            <p>We use end-to-end encryption and comply with all healthcare data privacy regulations to ensure your information is strictly confidential.</p>
-          </details>
-          <details>
-            <summary>What if a pharmacy can't fill my medication?</summary>
-            <p>Our smart split-routing system will automatically try to source the medication from another nearby partner pharmacy, or suggest an equivalent generic alternative for your approval.</p>
-          </details>
-          <details>
-            <summary>How quickly are deliveries made?</summary>
-            <p>Delivery times vary by location, but our average time from pharmacy acceptance to delivery is under 45 minutes in active coverage zones.</p>
-          </details>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <div class="mr-cta">
-    <div class="mr-cta__text">
-      <h2>Ready to get started?</h2>
-      <p>Join the intelligent healthcare logistics network today.</p>
+<section class="mr-hero mr-pattern">
+  <div class="mr-container mr-hero__grid">
+    <div class="mr-hero__copy">
+      <h1 class="mr-display mr-h-xl">Your prescription, filled by the <em>nearest</em> pharmacy.</h1>
+      <p class="mr-lead">Take a photo of the prescription and send it once. Each medicine goes to the closest licensed pharmacy that has it in stock. You see the price before anything is packed, then pay by card or in cash at the door.</p>
+      <div class="mr-hero__actions">
+        <a class="mr-btn mr-btn--brand" href="sign-up.php"><?= mr_icon('upload') ?>Send a prescription</a>
+        <a class="mr-btn" href="how-it-works.php">See how it works</a>
+      </div>
+      <ul class="mr-checks">
+        <li><?= mr_icon('security-checked') ?>NMRA-licensed pharmacies only</li>
+        <li><?= mr_icon('exchange') ?>You approve every substitute</li>
+        <li><?= mr_icon('cash') ?>Card or cash on delivery</li>
+      </ul>
     </div>
-    <a class="mr-btn mr-btn--light" href="sign-up.php">Join Network</a>
-  </div>
-
-  <footer id="site-footer" class="mr-footer">
-    <div class="mr-footer__brand">
-      <strong>MedReach</strong>
-      <span class="mr-eyebrow">Pickup. Deliver. Care.</span>
+    <div class="mr-hero__media">
+      <div class="mr-shape" data-shape="arch">
+        <span class="mr-shape__back" aria-hidden="true"></span>
+        <img src="<?= $mr_img ?>pharmacist-cutout.webp" alt="An illustrated pharmacist holding a prescription and a paper medicine bag" width="1200" height="1500" fetchpriority="high">
+      </div>
+      <div class="mr-float mr-hero__status" aria-label="Example order">
+        <div class="mr-row mr-row--between">
+          <span class="mr-ticket__id">Sample · ORD-9241</span>
+          <span class="mr-badge mr-badge--info">On the way</span>
+        </div>
+        <ol class="mr-timeline mr-hero__timeline">
+          <li class="is-done"><strong>Prescription sent</strong><time>09:41</time></li>
+          <li class="is-done"><strong>Priced by City Health</strong><span class="mr-muted">LKR 2,450 · you approved</span></li>
+          <li class="is-current"><strong>Rider on the way</strong><time>10:42</time></li>
+        </ol>
+      </div>
     </div>
-    <nav class="mr-footer__links">
-      <a href="policies.php#privacy">Privacy Policy</a>
-      <a href="policies.php#terms">Terms of Service</a>
-      <a href="policies.php#security">Security</a>
-      <a href="policies.php#contact">Contact</a>
-    </nav>
-    <span class="mr-footer__copy">© 2026 MedReach Inc. Intelligent healthcare logistics.</span>
-    <a class="mr-attribution" href="https://icons8.com" target="_blank" rel="noopener">Icons by Icons8</a>
-  </footer>
+  </div>
+  <div class="mr-container mr-shape-switch" role="group" aria-label="Preview hero shape (temporary)">
+    <span class="mr-muted mr-small">Hero shape preview:</span>
+    <?php foreach (['arch' => 'Arch', 'cross' => 'Cross', 'circle' => 'Circle', 'capsule' => 'Capsule'] as $mr_k => $mr_l): ?>
+      <button type="button" class="mr-roster-filter<?= $mr_k === 'arch' ? ' is-active' : '' ?>" data-shape-pick="<?= $mr_k ?>"><?= $mr_l ?></button>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<section class="mr-section--tight">
+  <div class="mr-container">
+    <div class="mr-band">
+      <div><span class="mr-icon-chip"><?= mr_icon('upload') ?></span><span><strong>One upload</strong>A clear photo or PDF of the prescription from your phone.</span></div>
+      <div><span class="mr-icon-chip"><?= mr_icon('route') ?></span><span><strong>Nearest first</strong>Each item is offered to the closest pharmacy that stocks it.</span></div>
+      <div><span class="mr-icon-chip"><?= mr_icon('price-tag') ?></span><span><strong>Price before packing</strong>Nothing is prepared until you accept the quote.</span></div>
+      <div><span class="mr-icon-chip"><?= mr_icon('scooter') ?></span><span><strong>To your door</strong>A rider brings it, or you collect it yourself.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="mr-section">
+  <div class="mr-container">
+    <div class="mr-section__head">
+      <h2 class="mr-display mr-h-lg">One app, four kinds of account</h2>
+      <p class="mr-lead">Each person signs in to the screens they need and nothing more.</p>
+    </div>
+    <div class="mr-grid mr-grid--4">
+      <a class="mr-tile" href="sign-up.php">
+        <div class="mr-photo"><img src="<?= $mr_img ?>mother-phone.webp" alt="An illustrated mother photographing a prescription with her phone at the kitchen table" loading="lazy" width="1600" height="1200"></div>
+        <div class="mr-tile__body"><h3>Patients <?= mr_icon('forward-arrow', 'mr-i--sm') ?></h3><p>Send a prescription, compare what pharmacies reply and follow the order to your door.</p></div>
+      </a>
+      <a class="mr-tile" href="sign-up.php">
+        <div class="mr-photo"><img src="<?= $mr_img ?>family-verandah.webp" alt="An illustrated daughter ordering her father's medicine on her phone" loading="lazy" width="1600" height="1200"></div>
+        <div class="mr-tile__body"><h3>Families <?= mr_icon('forward-arrow', 'mr-i--sm') ?></h3><p>Order for a parent or child from your own account. Each person keeps a separate history.</p></div>
+      </a>
+      <a class="mr-tile" href="for-pharmacies.php">
+        <div class="mr-photo"><img src="<?= $mr_img ?>pharmacist-shelves-3d.webp" alt="An illustrated pharmacist checking boxes on the pharmacy shelves" loading="lazy" width="1600" height="1200"></div>
+        <div class="mr-tile__body"><h3>Pharmacists <?= mr_icon('forward-arrow', 'mr-i--sm') ?></h3><p>Get requests from patients nearby, send a price and suggest a substitute when a brand is out.</p></div>
+      </a>
+      <a class="mr-tile" href="sign-up.php">
+        <div class="mr-photo"><img src="<?= $mr_img ?>rider-handover.webp" alt="An illustrated rider handing a pharmacy bag to a woman at her gate" loading="lazy" width="1600" height="1200"></div>
+        <div class="mr-tile__body"><h3>Riders <?= mr_icon('forward-arrow', 'mr-i--sm') ?></h3><p>Collect ready orders from pharmacies, take cash where needed and mark each drop-off.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="mr-section mr-section--sunken mr-pattern mr-pattern--dots">
+  <div class="mr-container mr-split">
+    <div class="mr-stack mr-stack--lg">
+      <h2 class="mr-display mr-h-lg">No more phoning pharmacies one by one</h2>
+      <p class="mr-lead">If one pharmacy has the blood pressure tablets and another has the inhaler, each item goes to the closest one that has it. If a pharmacy says no, or doesn't reply in time, the item moves to the next closest on its own.</p>
+      <ul class="mr-checks mr-checks--stack">
+        <li><?= mr_icon('checkmark') ?>Distance is measured from your delivery address on OpenStreetMap</li>
+        <li><?= mr_icon('checkmark') ?>Items from different pharmacies arrive in one delivery</li>
+        <li><?= mr_icon('checkmark') ?>A swap to another brand waits for your approval</li>
+      </ul>
+      <div><a class="mr-btn" href="how-it-works.php">Read the full walkthrough</a></div>
+    </div>
+    <div class="mr-card mr-card--lg" aria-label="Sample routing for one prescription">
+      <div class="mr-card__head"><h3 class="mr-card__title">Sample prescription · 2 items</h3><span class="mr-pill mr-pill--ok">Both placed</span></div>
+      <div class="mr-route">
+        <div class="mr-route__item"><span class="mr-icon-chip"><?= mr_icon('pill') ?></span><span><strong>Amlodipine 5mg</strong><br><span class="mr-muted mr-small">City Health Pharmacy · 1.2 km</span></span><span class="mr-pill mr-pill--ok">Accepted</span></div>
+        <div class="mr-route__item is-skipped"><span class="mr-icon-chip"><?= mr_icon('pill') ?></span><span><strong>Salbutamol inhaler</strong><br><span class="mr-muted mr-small">Sunrise Pharmacy · 1.9 km · out of stock</span></span><span class="mr-pill">Skipped</span></div>
+        <div class="mr-route__item"><span class="mr-icon-chip"><?= mr_icon('pill') ?></span><span><strong>Salbutamol inhaler</strong><br><span class="mr-muted mr-small">CarePlus Meds · 2.8 km</span></span><span class="mr-pill mr-pill--ok">Accepted</span></div>
+      </div>
+      <div class="mr-card__foot"><span class="mr-muted mr-small">Illustration, not live data</span><strong class="mr-num">LKR 2,450</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="mr-section">
+  <div class="mr-container mr-split mr-split--flip">
+    <div class="mr-stack mr-stack--lg">
+      <h2 class="mr-display mr-h-lg">Every pharmacy is licensed before it sees a prescription</h2>
+      <p class="mr-lead">Under the NMRA Act No. 5 of 2015, no pharmacy may operate without a licence, and each licensed pharmacy must employ a pharmacist who is responsible for dispensing. MedReach asks for the NMRA licence number at sign-up, and an admin checks it before any request is sent.</p>
+      <div><a class="mr-btn" href="for-pharmacies.php">Information for pharmacies</a></div>
+    </div>
+    <div class="mr-photo mr-photo--wide"><img src="<?= $mr_img ?>shopfront.webp" alt="A small neighbourhood pharmacy shopfront in the morning" loading="lazy" width="1600" height="1200"></div>
+  </div>
+</section>
+
+<section class="mr-section mr-section--sunken">
+  <div class="mr-container mr-split mr-split--top">
+    <div class="mr-section__head">
+      <h2 class="mr-display mr-h-lg">Questions people ask first</h2>
+      <p class="mr-lead">More answers are on the <a href="policies.php#faq">help page</a>.</p>
+    </div>
+    <div>
+      <details class="mr-faq" open><summary>Who can see my prescription?</summary><p>Only the pharmacies it is sent to. Riders see the delivery address and phone number for the order they carry, never the prescription itself.</p></details>
+      <details class="mr-faq"><summary>What if no pharmacy can fill an item?</summary><p>The item moves to the next closest pharmacy each time one declines. If none can supply it, you're told, so you can ask your doctor about an alternative.</p></details>
+      <details class="mr-faq"><summary>Can the pharmacy change my medicine?</summary><p>A pharmacist can suggest a substitute when a brand is out of stock. Nothing is swapped unless you, or the guardian who placed the order, approve it.</p></details>
+      <details class="mr-faq"><summary>How do I pay?</summary><p>Choose card when you confirm the order, or pay the rider in cash when it arrives. You can also collect it from the pharmacy.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="mr-section">
+  <div class="mr-container">
+    <div class="mr-cta">
+      <div class="mr-stack mr-stack--sm">
+        <h2 class="mr-display mr-h-lg">Have a prescription to fill?</h2>
+        <p class="mr-lead">Create a free account and send it in a minute.</p>
+      </div>
+      <a class="mr-btn" href="sign-up.php">Create an account</a>
+    </div>
+  </div>
+</section>

@@ -2,7 +2,7 @@
 if (empty($flash)) return;
 $mr_is_error = $flash['type'] === 'error';
 ?>
-<div class="mr-auth-notice<?= $mr_is_error ? ' mr-auth-notice--error' : '' ?>" role="<?= $mr_is_error ? 'alert' : 'status' ?>">
-  <img src="presentation/assets/images/icons/filled/<?= $mr_is_error ? 'd6534a/error' : '1f9d6b/checkmark' ?>.png" alt="">
+<div class="mr-notice mr-auth-notice <?= $mr_is_error ? 'mr-notice--error' : 'mr-notice--ok' ?>" role="<?= $mr_is_error ? 'alert' : 'status' ?>">
+  <?= mr_icon($mr_is_error ? 'error' : 'checkmark') ?>
   <span><?= htmlspecialchars($flash['text']) ?></span>
 </div>

@@ -4,21 +4,14 @@
   500 => ['Something went wrong', 'We couldn\'t complete your request. Please try again in a moment.'],
 ][$code];
 $title = "$mr_heading — MedReach";
-$bodyClass = 'mr-auth-body';
-$flash = ['type' => 'error', 'text' => "Error $code"];
 ?>
-  <div class="mr-auth">
-    <div class="mr-auth-card mr-auth-card--solo">
-      <div class="mr-auth-card__form">
-        <a class="mr-auth__logo" href="index.php">
-          <img src="presentation/assets/images/logo.png" alt="MedReach Logo">
-        </a>
-        <h1><?= $mr_heading ?></h1>
-        <p class="mr-auth__subtitle"><?= $mr_text ?></p>
-
-        <?php require __DIR__ . '/partials/auth-flash.php'; ?>
-
-        <a class="mr-btn mr-btn--primary mr-auth-form__submit" href="index.php">Back to home</a>
-      </div>
-    </div>
+<main id="main" class="mr-error">
+  <a class="mr-sidebar__brand" href="index.php" aria-label="MedReach home"><img src="presentation/assets/images/logo-symbol.png" alt="" width="30" height="30"><span>MedReach</span></a>
+  <p class="mr-display mr-error__code"><?= (int) $code ?></p>
+  <h1 class="mr-display mr-h-md"><?= $mr_heading ?></h1>
+  <p class="mr-sub"><?= $mr_text ?></p>
+  <div class="mr-row">
+    <a class="mr-btn mr-btn--primary" href="index.php">Back to home</a>
+    <a class="mr-btn" href="policies.php#contact">Contact support</a>
   </div>
+</main>
