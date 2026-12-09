@@ -1,20 +1,18 @@
 <?php
 $title = 'Order History — MedReach';
-$bodyClass = 'mr-page-history';
+$bodyClass = 'mr-page mr-page-history';
 $active = 'history';
 
 $mr_requests = mr_patient_prescriptions();
+$mr_pending   = array_filter($mr_requests, fn ($r) => $r['status'] === 'pending');
+$mr_cancelled = array_filter($mr_requests, fn ($r) => $r['status'] !== 'pending');
 $mr_error    = $flash && $flash['type'] === 'error' ? $flash : null;
 $mr_modal    = $mr_error['modal'] ?? null;
 $mr_old_in   = fn (string $modal) => fn (string $key) => htmlspecialchars($mr_modal === $modal ? (string) ($_POST[$key] ?? '') : '');
 $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '">';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
-        <h1>Order History</h1>
+        <h1>Order history</h1>
 
         <div class="mr-dash-header__actions">
           <div class="mr-dash-stats">
@@ -29,7 +27,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
           </div>
 
           <a class="mr-notif-btn mr-notif-btn--header" href="notifications.php" aria-label="Notifications">
-            <img src="presentation/assets/images/icons/filled/1a1b24/appointment-reminders.png" alt="">
+            <?= mr_icon('appointment-reminders') ?>
             <span class="mr-notif-btn__dot" aria-hidden="true"></span>
           </a>
         </div>
@@ -44,14 +42,16 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
 
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2>Prescription Requests</h2>
+              <h2>Pending prescription requests</h2>
+              <span class="mr-eyebrow"><?= count($mr_pending) ?> waiting for pharmacies</span>
             </div>
 
-            <?php if ($mr_requests): foreach ($mr_requests as $rx): ?>
+            <div class="mr-scroll mr-rx-feed">
+            <?php if ($mr_pending): foreach ($mr_pending as $rx): ?>
               <article class="mr-card mr-order mr-history-card" data-status="<?= $rx['status'] ?>">
                 <div class="mr-order__head">
                   <div class="mr-order__id">
-                    <span class="mr-eyebrow mr-eyebrow--mono">RX-<?= sprintf('%04d', $rx['prescription_id']) ?></span>
+                    <span class="mr-eyebrow">RX-<?= sprintf('%04d', $rx['prescription_id']) ?></span>
                     <div>
                       <strong><?= htmlspecialchars($rx['owner_label']) ?></strong>
                       <span class="mr-eyebrow"><?= date('j M Y, g:i A', strtotime($rx['created_at'])) ?></span>
@@ -59,41 +59,66 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
                   </div>
                   <div class="mr-order__tags">
                     <a class="mr-btn mr-btn--ghost mr-btn--sm" href="prescription-file.php?id=<?= $rx['prescription_id'] ?>" target="_blank" rel="noopener">View file</a>
-                    <span class="mr-badge <?= $rx['status'] === 'pending' ? 'mr-badge--accent' : 'mr-badge--danger' ?> mr-badge--case-normal"><?= $rx['status'] === 'pending' ? 'Pending' : 'Cancelled' ?></span>
-                    <?php if ($rx['status'] === 'pending'): ?>
+                    <span class="mr-badge mr-badge--accent mr-badge--case-normal">Pending</span>
                       <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-open="mr-edit-note-modal" data-subject="RX-<?= sprintf('%04d', $rx['prescription_id']) ?>" data-fill="<?= htmlspecialchars(json_encode(['prescription_id' => $rx['prescription_id'], 'note' => $rx['note']])) ?>">Edit note</button>
                       <button type="button" class="mr-btn mr-btn--danger-outline mr-btn--sm" data-modal-open="mr-cancel-order-modal" data-subject="RX-<?= sprintf('%04d', $rx['prescription_id']) ?>" data-fill="<?= htmlspecialchars(json_encode(['prescription_id' => $rx['prescription_id']])) ?>">Cancel request</button>
-                    <?php endif; ?>
                   </div>
                 </div>
                 <?php if ($rx['note']): ?><p><?= nl2br(htmlspecialchars($rx['note'])) ?></p><?php endif; ?>
               </article>
             <?php endforeach; else: ?>
-              <p class="mr-roster-empty">No prescription requests yet.</p>
+              <div class="mr-roster-empty">
+                <img class="mr-empty-art" src="presentation/assets/images/scenes/prescription-slip.webp" width="256" height="256" alt="">
+                <p>No pending requests. <a class="mr-link mr-link--strong" href="patient-order.php">Place a new order</a></p>
+              </div>
             <?php endif; ?>
+            </div>
           </section>
 
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Past orders</h2>
+            </div>
           <div class="mr-history-toolbar">
             <label class="mr-pharm-search">
-              <img src="presentation/assets/images/icons/filled/454655/search.png" alt="">
-              <input type="search" placeholder="Search orders..." aria-label="Search orders">
+              <?= mr_icon('search') ?>
+              <input type="search" placeholder="Search orders…" aria-label="Search orders">
             </label>
             <div class="mr-history-filters" role="group" aria-label="Filter orders by status">
+              <span class="mr-history-filters__label">Filter by status:</span>
               <button type="button" class="mr-history-filters__btn mr-history-filters__btn--delivered" data-filter="delivered">Delivered</button>
-              <button type="button" class="mr-history-filters__btn mr-history-filters__btn--processing" data-filter="processing">Processing</button>
-              <button type="button" class="mr-history-filters__btn mr-history-filters__btn--canceled" data-filter="canceled">Canceled</button>
+              <button type="button" class="mr-history-filters__btn mr-history-filters__btn--processing" data-filter="processing">In progress</button>
+              <button type="button" class="mr-history-filters__btn mr-history-filters__btn--canceled" data-filter="cancelled">Cancelled by you</button>
+              <button type="button" class="mr-history-filters__btn mr-history-filters__btn--canceled" data-filter="declined">Declined by pharmacy</button>
             </div>
           </div>
+          <div class="mr-history-list mr-scroll">
 
-          <div class="mr-history-list">
+            <?php foreach ($mr_cancelled as $rx): ?>
+            <article class="mr-card mr-order mr-history-card mr-history-card--canceled" data-status="cancelled" data-name="RX-<?= sprintf('%04d', $rx['prescription_id']) ?> <?= htmlspecialchars($rx['owner_label']) ?>">
+              <div class="mr-order__head">
+                <div class="mr-order__id">
+                  <span class="mr-eyebrow">RX-<?= sprintf('%04d', $rx['prescription_id']) ?></span>
+                  <div>
+                    <strong><?= htmlspecialchars($rx['owner_label']) ?></strong>
+                    <span class="mr-eyebrow"><?= date('j M Y, g:i A', strtotime($rx['created_at'])) ?></span>
+                  </div>
+                </div>
+                <div class="mr-order__tags">
+                  <a class="mr-btn mr-btn--ghost mr-btn--sm" href="prescription-file.php?id=<?= $rx['prescription_id'] ?>" target="_blank" rel="noopener">View file</a>
+                  <span class="mr-badge mr-badge--danger mr-badge--case-normal">Cancelled by you</span>
+                </div>
+              </div>
+            </article>
+            <?php endforeach; ?>
 
             <article class="mr-card mr-order mr-history-card" data-status="processing" data-name="ORD-8925 MediCare Plus">
               <div class="mr-order__head">
                 <div class="mr-order__id">
-                  <span class="mr-eyebrow mr-eyebrow--mono">#ORD-8925</span>
+                  <span class="mr-eyebrow">#ORD-8925</span>
                   <div>
                     <strong>MediCare Plus</strong>
-                    <span class="mr-eyebrow">Today &bull; 2 items</span>
+                    <span class="mr-eyebrow">Today, 2 items</span>
                   </div>
                 </div>
                 <div class="mr-order__tags">
@@ -105,23 +130,28 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
             <article class="mr-card mr-order mr-history-card is-open" data-status="delivered" data-name="ORD-7392 CityHealth Pharmacy">
               <button type="button" class="mr-order__head mr-history-card__toggle">
                 <span class="mr-order__id">
-                  <span class="mr-eyebrow mr-eyebrow--mono">#ORD-7392</span>
+                  <span class="mr-eyebrow">#ORD-7392</span>
                   <span>
                     <strong>CityHealth Pharmacy</strong>
-                    <span class="mr-eyebrow">Oct 24, 2023 &bull; 3 items</span>
+                    <span class="mr-eyebrow">24 Oct 2026, 3 items</span>
                   </span>
                 </span>
                 <span class="mr-order__tags">
                   <strong class="mr-history-card__price">LKR 4,520.00</strong>
                   <span class="mr-badge mr-badge--success mr-badge--case-normal">Delivered</span>
                   <span class="mr-history-card__chevron" aria-hidden="true">
-                    <img src="presentation/assets/images/icons/filled/2d3fd7/expand-arrow.png" alt="">
+                    <?= mr_icon('expand-arrow') ?>
                   </span>
                 </span>
               </button>
 
               <div class="mr-history-card__body">
                 <div class="mr-history-card__details">
+                  <dl class="mr-modal__list">
+                    <div><dt>Ordered for</dt><dd>Myself, 46 years</dd></div>
+                    <div><dt>Placed on</dt><dd>24 Oct 2026, 3:12 PM</dd></div>
+                    <div><dt>Payment</dt><dd>Paid by card</dd></div>
+                  </dl>
                   <h3>Items</h3>
                   <div class="mr-history-card__items">
                     <div class="mr-order-lines__row">
@@ -141,8 +171,8 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
                     </div>
                   </div>
                   <div class="mr-history-card__actions">
-                    <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-open="mr-invoice-modal" data-subject="#ORD-7392">View Invoice</button>
-                    <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-modal-open="mr-reorder-modal" data-subject="#ORD-7392">Reorder All</button>
+                    <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-open="mr-invoice-modal" data-subject="#ORD-7392">View invoice</button>
+                    <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-modal-open="mr-reorder-modal" data-subject="#ORD-7392">Reorder all</button>
                   </div>
                 </div>
 
@@ -150,23 +180,23 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
                   <h3>Rate this pharmacy</h3>
                   <div class="mr-star-rating" data-rating="0">
                     <button type="button" class="mr-star-rating__btn" data-value="1" aria-label="1 star">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                     <button type="button" class="mr-star-rating__btn" data-value="2" aria-label="2 stars">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                     <button type="button" class="mr-star-rating__btn" data-value="3" aria-label="3 stars">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                     <button type="button" class="mr-star-rating__btn" data-value="4" aria-label="4 stars">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                     <button type="button" class="mr-star-rating__btn" data-value="5" aria-label="5 stars">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                   </div>
                   <label class="mr-field">
-                    <textarea rows="2" aria-label="Order comment" placeholder="Leave a comment (optional)..."></textarea>
+                    <textarea rows="2" aria-label="Order comment" placeholder="Leave a comment (optional)…"></textarea>
                   </label>
                   <button type="button" class="mr-btn mr-btn--primary mr-btn--sm mr-history-card__submit">Submit</button>
                 </div>
@@ -176,23 +206,28 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
             <article class="mr-card mr-order mr-history-card" data-status="delivered" data-name="ORD-7391 MediCare Plus">
               <button type="button" class="mr-order__head mr-history-card__toggle">
                 <span class="mr-order__id">
-                  <span class="mr-eyebrow mr-eyebrow--mono">#ORD-7391</span>
+                  <span class="mr-eyebrow">#ORD-7391</span>
                   <span>
                     <strong>MediCare Plus</strong>
-                    <span class="mr-eyebrow">Oct 12, 2023 &bull; 2 items</span>
+                    <span class="mr-eyebrow">12 Oct 2026, 2 items</span>
                   </span>
                 </span>
                 <span class="mr-order__tags">
                   <strong class="mr-history-card__price">LKR 11,250.00</strong>
                   <span class="mr-badge mr-badge--success mr-badge--case-normal">Delivered</span>
                   <span class="mr-history-card__chevron" aria-hidden="true">
-                    <img src="presentation/assets/images/icons/filled/2d3fd7/expand-arrow.png" alt="">
+                    <?= mr_icon('expand-arrow') ?>
                   </span>
                 </span>
               </button>
 
               <div class="mr-history-card__body">
                 <div class="mr-history-card__details">
+                  <dl class="mr-modal__list">
+                    <div><dt>Ordered for</dt><dd>Amma (Kusuma Perera), 71 years</dd></div>
+                    <div><dt>Placed on</dt><dd>12 Oct 2026, 10:05 AM</dd></div>
+                    <div><dt>Payment</dt><dd>Cash on delivery</dd></div>
+                  </dl>
                   <h3>Items</h3>
                   <div class="mr-history-card__items">
                     <div class="mr-order-lines__row">
@@ -207,8 +242,8 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
                     </div>
                   </div>
                   <div class="mr-history-card__actions">
-                    <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-open="mr-invoice-modal" data-subject="#ORD-7391">View Invoice</button>
-                    <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-modal-open="mr-reorder-expired-modal" data-subject="#ORD-7391">Reorder All</button>
+                    <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-open="mr-invoice-modal" data-subject="#ORD-7391">View invoice</button>
+                    <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-modal-open="mr-reorder-modal" data-subject="#ORD-7391">Reorder all</button>
                   </div>
                 </div>
 
@@ -216,41 +251,41 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
                   <h3>Rate this pharmacy</h3>
                   <div class="mr-star-rating" data-rating="0">
                     <button type="button" class="mr-star-rating__btn" data-value="1" aria-label="1 star">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                     <button type="button" class="mr-star-rating__btn" data-value="2" aria-label="2 stars">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                     <button type="button" class="mr-star-rating__btn" data-value="3" aria-label="3 stars">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                     <button type="button" class="mr-star-rating__btn" data-value="4" aria-label="4 stars">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                     <button type="button" class="mr-star-rating__btn" data-value="5" aria-label="5 stars">
-                      <img src="presentation/assets/images/icons/outline/c5c5d8/star.png" alt="">
+                      <?= mr_icon('star') ?>
                     </button>
                   </div>
                   <label class="mr-field">
-                    <textarea rows="2" aria-label="Order comment" placeholder="Leave a comment (optional)..."></textarea>
+                    <textarea rows="2" aria-label="Order comment" placeholder="Leave a comment (optional)…"></textarea>
                   </label>
                   <button type="button" class="mr-btn mr-btn--primary mr-btn--sm mr-history-card__submit">Submit</button>
                 </div>
               </div>
             </article>
 
-            <article class="mr-card mr-order mr-history-card mr-history-card--canceled" data-status="canceled" data-name="ORD-7204 HealthMart Local">
+            <article class="mr-card mr-order mr-history-card mr-history-card--canceled" data-status="declined" data-name="ORD-7204 HealthMart Local">
               <div class="mr-order__head">
                 <div class="mr-order__id">
-                  <span class="mr-eyebrow mr-eyebrow--mono">#ORD-7204</span>
+                  <span class="mr-eyebrow">#ORD-7204</span>
                   <div>
                     <strong>HealthMart Local</strong>
-                    <span class="mr-eyebrow">Sep 05, 2023 &bull; 1 item</span>
+                    <span class="mr-eyebrow">5 Sep 2026, 1 item</span>
                   </div>
                 </div>
                 <div class="mr-order__tags">
                   <strong class="mr-history-card__price">LKR 2,200.00</strong>
-                  <span class="mr-badge mr-badge--danger mr-badge--case-normal">Canceled</span>
+                  <span class="mr-badge mr-badge--danger mr-badge--case-normal">Declined by pharmacy</span>
                   <span class="mr-history-card__no-rating">No rating</span>
                 </div>
               </div>
@@ -258,6 +293,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
 
             <p class="mr-history-list__empty" hidden>No orders match this filter.</p>
           </div>
+          </section>
 
         </div>
 
@@ -279,7 +315,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
                 <span>Metformin</span>
                 <strong>8 orders</strong>
               </div>
-              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 60%; opacity: .8;"></div></div>
+              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 60%;"></div></div>
             </div>
 
             <div class="mr-med-stats__row">
@@ -287,23 +323,77 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
                 <span>Amlodipine</span>
                 <strong>5 orders</strong>
               </div>
-              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 35%; opacity: .6;"></div></div>
+              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 35%;"></div></div>
+            </div>
+          </section>
+
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Your spending</h2>
+              <span class="mr-eyebrow">2026</span>
+            </div>
+            <dl class="mr-modal__list">
+              <div><dt>Total paid</dt><dd>LKR 96,840</dd></div>
+              <div><dt>Average order</dt><dd>LKR 2,848</dd></div>
+              <div><dt>Paid by card</dt><dd>21 orders</dd></div>
+              <div><dt>Cash on delivery</dt><dd>13 orders</dd></div>
+            </dl>
+          </section>
+
+          <?php $mr_per = array_count_values(array_column($mr_requests, 'owner_label')); arsort($mr_per); ?>
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Requests by person</h2>
+              <span class="mr-eyebrow"><?= count($mr_requests) ?> total</span>
+            </div>
+            <?php if ($mr_per): ?>
+            <dl class="mr-modal__list">
+              <?php foreach ($mr_per as $mr_who => $mr_n): ?>
+              <div><dt><?= htmlspecialchars($mr_who) ?></dt><dd><?= $mr_n ?></dd></div>
+              <?php endforeach; ?>
+            </dl>
+            <?php else: ?>
+            <p class="mr-muted">No requests yet.</p>
+            <?php endif; ?>
+          </section>
+
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Pharmacies you use</h2>
+            </div>
+            <dl class="mr-modal__list">
+              <div><dt>CityHealth Pharmacy</dt><dd>14 orders</dd></div>
+              <div><dt>MediCare Plus</dt><dd>11 orders</dd></div>
+              <div><dt>Apex Care Pharmacy</dt><dd>9 orders</dd></div>
+            </dl>
+          </section>
+
+          <section class="mr-card mr-dash-card">
+            <h2>Running low?</h2>
+            <p class="mr-muted">Reorder from a past order, or upload a new prescription and the nearest pharmacy will reply with a price.</p>
+            <div class="mr-quick-actions">
+              <a class="mr-btn mr-btn--primary" href="patient-order.php">
+                <?= mr_icon('upload') ?>
+                Upload a prescription
+              </a>
+              <a class="mr-btn mr-btn--ghost" href="nearby-pharmacies.php">
+                <?= mr_icon('shop') ?>
+                Find a pharmacy
+              </a>
             </div>
           </section>
 
           <div class="mr-dropzone mr-history-empty" hidden>
-            <span class="mr-icon-badge mr-icon-badge--white mr-icon-badge--lg">
-              <img src="presentation/assets/images/icons/filled/5c5e67/box.png" alt="">
-            </span>
+            <img class="mr-empty-art" src="presentation/assets/images/scenes/medicine-bag.webp" width="256" height="256" alt="">
             <h3>No orders yet</h3>
             <p>When you place an order with a pharmacy, it will appear here.</p>
-            <a href="nearby-pharmacies.php" class="mr-link--sm">Browse Pharmacies</a>
+            <a href="nearby-pharmacies.php" class="mr-link--sm">Browse pharmacies</a>
           </div>
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <div class="mr-modal<?= $mr_modal === 'mr-cancel-order-modal' ? ' is-open' : '' ?>" id="mr-cancel-order-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
@@ -311,7 +401,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
       <div class="mr-modal__head">
         <h2>Cancel <span data-subject-slot="request"></span>?</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
@@ -339,7 +429,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
       <div class="mr-modal__head">
         <h2>Edit note — <span data-subject-slot="request"></span></h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
@@ -369,7 +459,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
       <div class="mr-modal__head">
         <h2>Invoice <span data-subject-slot="order"></span></h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
@@ -388,34 +478,15 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
       <div class="mr-modal__head">
         <h2>Reorder <span data-subject-slot="order"></span></h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
-      <p class="mr-modal__text">The original prescription is valid until Mar 14, 2027, so the same items can be sent to nearby pharmacies again. You'll confirm the price before anything is prepared.</p>
+      <p class="mr-modal__text">The same prescription is sent to nearby pharmacies again. Each pharmacist checks it is still valid, and you confirm the price before anything is prepared.</p>
 
       <div class="mr-modal__actions">
         <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-close>Cancel</button>
         <a class="mr-btn mr-btn--primary mr-btn--sm" href="pharmacy-responses.php">Reorder</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="mr-modal" id="mr-reorder-expired-modal">
-    <div class="mr-modal__backdrop" data-modal-close></div>
-    <div class="mr-modal__card mr-card">
-      <div class="mr-modal__head">
-        <h2>Prescription expired</h2>
-        <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
-        </button>
-      </div>
-
-      <p class="mr-modal__text">The prescription for <span data-subject-slot="this order"></span> expired on Aug 30, 2026, so it can't be reordered. Upload a new prescription to place the order again.</p>
-
-      <div class="mr-modal__actions">
-        <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-close>Cancel</button>
-        <a class="mr-btn mr-btn--primary mr-btn--sm" href="patient-order.php">Upload new Rx</a>
       </div>
     </div>
   </div>

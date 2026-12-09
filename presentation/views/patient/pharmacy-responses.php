@@ -1,24 +1,20 @@
 <?php
 $title = 'Prescription RX-1042 — MedReach';
-$bodyClass = 'mr-page-responses';
+$bodyClass = 'mr-page mr-page-responses';
 $active = 'orders';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <h1>Prescription RX-1042</h1>
 
         <div class="mr-dash-header__actions">
           <span class="mr-badge mr-badge--primary mr-badge--case-normal">Broadcasting</span>
           <span class="mr-badge mr-badge--pill mr-badge--case-normal">
-            <img src="presentation/assets/images/icons/filled/454655/clock.png" alt="">
+            <?= mr_icon('clock') ?>
             Auto-forwards in 08:42
           </span>
 
           <a class="mr-notif-btn mr-notif-btn--header" href="notifications.php" aria-label="Notifications">
-            <img src="presentation/assets/images/icons/filled/1a1b24/appointment-reminders.png" alt="">
+            <?= mr_icon('appointment-reminders') ?>
             <span class="mr-notif-btn__dot" aria-hidden="true"></span>
           </a>
         </div>
@@ -30,18 +26,19 @@ $active = 'orders';
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>
-                <img class="mr-heading-icon" src="presentation/assets/images/icons/filled/2d3fd7/document.png" alt="">
-                Original Prescription
+                <?= mr_icon('document', 'mr-heading-icon') ?>
+                Original prescription
               </h2>
-              <span class="mr-eyebrow mr-eyebrow--mono">Uploaded Aug 9, 2026</span>
+              <span class="mr-eyebrow">Uploaded Aug 9, 2026</span>
             </div>
 
             <div class="mr-resp-rx">
               <span class="mr-resp-rx__thumb">
-                <img src="presentation/assets/images/icons/filled/2d3fd7/image.png" alt="Prescription scan">
+                <?= mr_icon('image') ?><span class="mr-visually-hidden">Prescription scan</span>
               </span>
               <div class="mr-resp-rx__body">
-                <p class="mr-resp-rx__meta">Patient: Nimal Perera · Dr. S. Weerasinghe · SLMC-4471</p>
+                <p class="mr-resp-rx__meta">For: Myself (Nimal Perera) · <a class="mr-link" href="order-history.php">View file</a></p>
+                <p class="mr-resp-rx__meta">Items the pharmacies read from your prescription:</p>
                 <ul class="mr-resp-rx__items">
                   <li><strong>Lisinopril 10mg</strong><span>× 30</span></li>
                   <li><strong>Atorvastatin 20mg</strong><span>× 60</span></li>
@@ -51,9 +48,10 @@ $active = 'orders';
           </section>
 
           <div class="mr-resp-filters" role="group" aria-label="Filter items by status">
-            <button type="button" class="mr-resp-filters__btn mr-resp-filters__btn--available" data-filter="available">Approved</button>
-            <button type="button" class="mr-resp-filters__btn mr-resp-filters__btn--unavailable" data-filter="unavailable">Not Available</button>
-            <button type="button" class="mr-resp-filters__btn mr-resp-filters__btn--suggestion" data-filter="suggestion">Suggestions</button>
+            <span class="mr-resp-filters__label">Show only:</span>
+            <button type="button" class="mr-resp-filters__btn mr-resp-filters__btn--available" data-filter="available">In stock</button>
+            <button type="button" class="mr-resp-filters__btn mr-resp-filters__btn--unavailable" data-filter="unavailable">Not available</button>
+            <button type="button" class="mr-resp-filters__btn mr-resp-filters__btn--suggestion" data-filter="suggestion">Suggested substitutes</button>
           </div>
 
           <div class="mr-resp-grid">
@@ -71,10 +69,12 @@ $active = 'orders';
               </div>
 
               <p class="mr-resp-meta">
-                <img src="presentation/assets/images/icons/filled/454655/shop.png" alt="">
+                <?= mr_icon('shop') ?>
                 Healthguard Pharmacy
                 <span class="mr-resp-meta__dot" aria-hidden="true"></span>
                 1.2 km
+                <span class="mr-resp-meta__dot" aria-hidden="true"></span>
+                Has 1 of your 2 items
               </p>
 
               <div class="mr-resp-actions">
@@ -97,26 +97,28 @@ $active = 'orders';
               </div>
 
               <p class="mr-resp-meta">
-                <img src="presentation/assets/images/icons/filled/454655/shop.png" alt="">
+                <?= mr_icon('shop') ?>
                 GreenCross Pharmacy
                 <span class="mr-resp-meta__dot" aria-hidden="true"></span>
                 2.4 km
+                <span class="mr-resp-meta__dot" aria-hidden="true"></span>
+                Has 1 of your 2 items
               </p>
 
               <div class="mr-resp-suggestion">
                 <div class="mr-resp-suggestion__label">
-                  <img src="presentation/assets/images/icons/filled/dd8e1c/idea.png" alt="">
-                  Suggested Alternative
+                  <?= mr_icon('idea') ?>
+                  Suggested alternative
                 </div>
                 <div class="mr-resp-suggestion__name">Atorva 20mg</div>
                 <p>Related medicine: Atorvastatin 20mg (same active ingredient)</p>
                 <p>"Pharmacist note: the requested brand isn't available this week. Atorva is the equivalent generic at a lower price."</p>
-                <span class="mr-badge mr-badge--accent mr-badge--case-normal" data-decision-badge style="margin-top: 0.5rem;">Awaiting your approval</span>
+                <span class="mr-badge mr-badge--accent mr-badge--case-normal" data-decision-badge>Awaiting your approval</span>
               </div>
 
               <div class="mr-resp-actions">
                 <button type="button" class="mr-btn mr-btn--ghost" data-decision="decline" data-decision-label="Substitute rejected" data-decision-toast="Substitute rejected — the original item will be forwarded to another pharmacy.">Reject</button>
-                <button type="button" class="mr-btn mr-btn--dark" data-decision="accept" data-decision-label="Substitute approved" data-decision-toast="Substitute approved — GreenCross Pharmacy has been notified.">Approve</button>
+                <button type="button" class="mr-btn mr-btn--primary" data-decision="accept" data-decision-label="Substitute approved" data-decision-toast="Substitute approved — GreenCross Pharmacy has been notified.">Approve</button>
               </div>
             </section>
 
@@ -129,7 +131,7 @@ $active = 'orders';
         <div class="mr-dash-col">
 
           <section class="mr-resp-summary">
-            <h2>Request Summary</h2>
+            <h2>Request summary</h2>
             <div class="mr-resp-summary__row">
               <span>Items</span>
               <i class="mr-resp-summary__rule"></i>
@@ -140,15 +142,15 @@ $active = 'orders';
               <i class="mr-resp-summary__rule"></i>
               <strong>LKR 3,830</strong>
             </div>
-            <a href="finalize-order.php" class="mr-btn mr-btn--dark mr-btn--block">
+            <a href="finalize-order.php" class="mr-btn mr-btn--primary mr-btn--block">
               Confirm all accepted
-              <img src="presentation/assets/images/icons/filled/ffffff/checkmark.png" alt="">
+              <?= mr_icon('checkmark') ?>
             </a>
           </section>
 
           <section class="mr-card mr-dash-card">
             <h2>
-              <img class="mr-heading-icon" src="presentation/assets/images/icons/filled/2d3fd7/link.png" alt="">
+              <?= mr_icon('link', 'mr-heading-icon') ?>
               Auto-forwarding logic
             </h2>
             <p class="mr-dash-card__lede">Declined or timed-out items automatically forward to the next nearest eligible pharmacy to ensure fulfillment.</p>
@@ -156,18 +158,18 @@ $active = 'orders';
             <div class="mr-resp-forward">
               <div class="mr-resp-forward__node">
                 <span class="mr-resp-forward__icon">
-                  <img src="presentation/assets/images/icons/filled/ffffff/shop.png" alt="">
+                  <?= mr_icon('shop') ?>
                 </span>
                 <small>Healthguard (1.2 km)</small>
               </div>
               <div class="mr-resp-forward__track">
                 <span class="mr-resp-forward__clock">
-                  <img src="presentation/assets/images/icons/filled/dd8e1c/clock.png" alt="">
+                  <?= mr_icon('clock') ?>
                 </span>
               </div>
               <div class="mr-resp-forward__node mr-resp-forward__node--next">
                 <span class="mr-resp-forward__icon">
-                  <img src="presentation/assets/images/icons/filled/454655/shop.png" alt="">
+                  <?= mr_icon('shop') ?>
                 </span>
                 <small>GreenCross (2.4 km)</small>
               </div>
@@ -176,15 +178,15 @@ $active = 'orders';
 
           <section class="mr-card mr-mini-stat">
             <div>
-              <span class="mr-eyebrow mr-eyebrow--mono">Est. Delivery</span>
+              <span class="mr-eyebrow">Est. Delivery</span>
               <strong>45 min</strong>
             </div>
             <span class="mr-icon-badge mr-icon-badge--info mr-icon-badge--lg">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/delivery.png" alt="">
+              <?= mr_icon('delivery') ?>
             </span>
           </section>
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  

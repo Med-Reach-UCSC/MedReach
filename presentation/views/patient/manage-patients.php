@@ -9,21 +9,17 @@ $mr_modal    = $mr_error['modal'] ?? null;
 $mr_old_in   = fn (string $modal) => fn (string $key) => htmlspecialchars($mr_modal === $modal ? ($_POST[$key] ?? '') : '');
 $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '">';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
-        <h1>Manage Patients</h1>
+        <h1>Manage patients</h1>
 
         <div class="mr-dash-header__actions">
           <label class="mr-pharm-search">
-            <img src="presentation/assets/images/icons/filled/454655/search.png" alt="">
-            <input type="search" id="mr-patient-search" placeholder="Search ID or name..." aria-label="Search ID or name">
+            <?= mr_icon('search') ?>
+            <input type="search" id="mr-patient-search" placeholder="Search ID or name…" aria-label="Search ID or name">
           </label>
 
           <a class="mr-notif-btn mr-notif-btn--header" href="notifications.php" aria-label="Notifications">
-            <img src="presentation/assets/images/icons/filled/1a1b24/appointment-reminders.png" alt="">
+            <?= mr_icon('appointment-reminders') ?>
             <span class="mr-notif-btn__dot" aria-hidden="true"></span>
           </a>
         </div>
@@ -40,7 +36,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
         <div class="mr-roster-toolbar">
           <div class="mr-roster-toolbar__chips">
             <label class="mr-roster-filter">
-              <img src="presentation/assets/images/icons/filled/454655/filter.png" alt="">
+              <?= mr_icon('filter') ?>
               <select id="mr-patient-status-filter" aria-label="Filter by status">
                 <option value="">Filtered: All</option>
                 <option value="pending">Filtered: Pending prescription</option>
@@ -51,8 +47,8 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
           </div>
 
           <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-modal-open="mr-patient-create-modal">
-            <img src="presentation/assets/images/icons/filled/ffffff/plus.png" alt="">
-            Add Patient
+            <?= mr_icon('plus') ?>
+            Add patient
           </button>
         </div>
 
@@ -88,10 +84,10 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
                     <span class="mr-badge mr-badge--success"><span class="mr-badge__dot"></span>No active orders</span>
                   <?php endif; ?>
                 </td>
-                <td><span class="mr-eyebrow mr-eyebrow--mono"><?= date('j M Y', strtotime($p['created_at'])) ?></span></td>
+                <td><span class="mr-eyebrow"><?= date('j M Y', strtotime($p['created_at'])) ?></span></td>
                 <td class="mr-pay-table__amount">
                   <button type="button" class="mr-table-menu-btn" aria-label="Actions for <?= $mr_name ?>">
-                    <img src="presentation/assets/images/icons/filled/454655/more.png" alt="">
+                    <?= mr_icon('more') ?>
                   </button>
                   <div class="mr-row-menu" hidden>
                     <a href="order-history.php">View orders</a>
@@ -113,20 +109,29 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
           </table>
         </div>
 
-        <p class="mr-roster-empty"<?= $mr_patients ? ' hidden' : '' ?>><?= $mr_patients ? 'No patients match this search or filter.' : 'No family members yet. Use "Add Patient" to manage someone\'s prescriptions.' ?></p>
+        <p class="mr-roster-empty"<?= $mr_patients ? ' hidden' : '' ?>><?php if (!$mr_patients): ?><img class="mr-empty-art" src="presentation/assets/images/scenes/medicine-bag.webp" width="256" height="256" alt=""><?php endif; ?><?= $mr_patients ? 'No patients match this search or filter.' : 'No family members yet. Use "Add Patient" to manage someone\'s prescriptions.' ?></p>
 
         <div class="mr-pagination">
           <span class="mr-pagination__count" id="mr-patient-count">Showing <?= $mr_patients ? '1-' . count($mr_patients) : '0' ?> of <?= count($mr_patients) ?></span>
         </div>
       </section>
 
+        <section class="mr-card mr-dash-card">
+          <h2>Before you add someone</h2>
+          <ul class="mr-auth-features">
+            <li><?= mr_icon('checkmark') ?> Have their full name and date of birth ready</li>
+            <li><?= mr_icon('checkmark') ?> Ask before managing an adult's prescriptions</li>
+            <li><?= mr_icon('checkmark') ?> Use their own email if they may sign in later</li>
+          </ul>
+        </section>
+
       </div>
 
       <div class="mr-dash-col">
 
         <section class="mr-resp-summary">
-          <span class="mr-eyebrow" style="color: var(--mr-color-primary-dark);">Your Family</span>
-          <h2>Managed Patients</h2>
+          <span class="mr-eyebrow">Your family</span>
+          <h2>Managed patients</h2>
           <div class="mr-fleet-card__stat">
             <strong><?= count($mr_patients) ?></strong>
             <span class="mr-badge mr-badge--<?= $mr_pending ? 'accent' : 'success' ?> mr-badge--case-normal"><?= $mr_pending ?> pending</span>
@@ -136,7 +141,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
 
         <section class="mr-card mr-help-card">
           <span class="mr-icon-badge mr-icon-badge--info">
-            <img src="presentation/assets/images/icons/filled/2d3fd7/conference-call.png" alt="">
+            <?= mr_icon('conference-call') ?>
           </span>
           <div>
             <strong>How family accounts work</strong>
@@ -145,10 +150,25 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
           </div>
         </section>
 
+        <section class="mr-card mr-dash-card">
+          <h2>Quick actions</h2>
+          <div class="mr-quick-actions">
+            <a class="mr-btn mr-btn--primary" href="patient-order.php">
+              <?= mr_icon('upload') ?>
+              Upload for a family member
+            </a>
+            <a class="mr-btn mr-btn--ghost" href="guardian-dashboard.php">
+              <?= mr_icon('family') ?>
+              Open family dashboard
+            </a>
+          </div>
+        </section>
+
+
       </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <?php foreach ([
     'mr-patient-create-modal' => ['Add Patient', 'create', 'Save patient'],
@@ -160,7 +180,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
       <div class="mr-modal__head">
         <h2><?= $mr_heading ?></h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
@@ -203,7 +223,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
       <div class="mr-modal__head">
         <h2>Can't remove <span data-subject-slot="patient"></span></h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
