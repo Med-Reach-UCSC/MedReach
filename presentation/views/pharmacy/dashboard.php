@@ -4,16 +4,13 @@ $charts = true;
 $active = 'dashboard';
 
 $mr_requests = mr_pharmacy_requests();
+$titleCount  = count($mr_requests) - count(array_filter(array_column($mr_requests, 'is_quoted')));
 $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '">';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
-          <h1>Good afternoon, CityHealth Pharmacy</h1>
-          <p class="mr-eyebrow">Order queue synced 2 min ago</p>
+          <h1>Welcome back, <?= htmlspecialchars($_SESSION['name'] ?? '') ?></h1>
+          <p class="mr-eyebrow">Showing requests from patients near you</p>
         </div>
 
         <div class="mr-dash-header__actions">
@@ -39,55 +36,63 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
         <span hidden data-flash-toast="<?= htmlspecialchars($flash['text']) ?>" data-flash-error="<?= $flash['type'] === 'error' ? 'true' : 'false' ?>"></span>
       <?php endif; ?>
 
-      <div class="mr-dash-content">
-        <div class="mr-dash-col">
+      <div class="mr-bento mr-bento--pharmacy">
 
-          <section class="mr-card mr-dash-card">
+          <section class="mr-b-1 mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>Incoming requests</h2>
-              <span class="mr-badge mr-badge--accent"><?= count($mr_requests) ?> pending</span>
+              <span class="mr-badge mr-badge--accent"><?= count(array_filter($mr_requests, fn ($r) => !$r['is_quoted'])) ?> waiting</span>
             </div>
 
-            <div class="mr-guardian-grid-2" data-request-list>
-              <?php foreach ($mr_requests as $mr_r): ?>
-              <div class="mr-card mr-request-card">
-                <div class="mr-request-card__head">
-                  <span class="mr-icon-badge mr-icon-badge--<?= $mr_r['is_quoted'] ? 'success' : 'accent' ?>">
-                    <img src="presentation/assets/images/icons/filled/<?= $mr_r['is_quoted'] ? '1f9d6b/checkmark' : 'dd8e1c/pill' ?>.png" alt="">
-                  </span>
-                  <div>
-                    <span class="mr-eyebrow mr-eyebrow--accent"><?= date('j M, g:i A', strtotime($mr_r['created_at'])) ?></span>
-                    <h4><a href="prescription-request.php?id=<?= $mr_r['prescription_id'] ?>">Prescription #<?= $mr_r['prescription_id'] ?></a></h4>
-                  </div>
-                </div>
-                <p class="mr-eyebrow mr-eyebrow--mono">
-                  <?= htmlspecialchars($mr_r['patient_first_name']) ?><?= $mr_r['note'] !== null && $mr_r['note'] !== '' ? ' &middot; ' . htmlspecialchars($mr_r['note']) : '' ?>
-                </p>
-                <?php if ($mr_r['is_quoted']): ?>
-                  <p class="mr-eyebrow mr-eyebrow--mono">Your quote: LKR <?= $mr_r['quoted_total_fmt'] ?></p>
-                  <div class="mr-request-card__actions">
-                    <a class="mr-btn mr-btn--ghost mr-btn--sm" href="prescription-request.php?id=<?= $mr_r['prescription_id'] ?>">Edit quote</a>
-                    <form method="post" action="pharmacy-dashboard.php">
-                      <?= $mr_csrf ?>
-                      <input type="hidden" name="prescription_id" value="<?= $mr_r['prescription_id'] ?>">
-                      <button type="submit" name="action" value="withdraw" class="mr-btn mr-btn--danger-outline mr-btn--sm" data-confirm="Withdraw this quote?" data-confirm-text="The patient will no longer see your quote for this prescription. You can send a new one any time before they choose a pharmacy." data-confirm-label="Withdraw">Withdraw</button>
-                    </form>
-                  </div>
-                <?php else: ?>
-                  <div class="mr-request-card__actions">
-                    <a class="mr-btn mr-btn--dark mr-btn--sm" href="prescription-request.php?id=<?= $mr_r['prescription_id'] ?>">Send quote</a>
-                  </div>
-                <?php endif; ?>
+            <?php
+              $mr_queue = $mr_requests;
+              usort($mr_queue, fn ($a, $b) => [$a['is_quoted'], strtotime($b['created_at'])] <=> [$b['is_quoted'], strtotime($a['created_at'])]);
+              $mr_wait_n = count(array_filter($mr_queue, fn ($r) => !$r['is_quoted']));
+            ?>
+            <div class="mr-queue-toolbar" data-queue-toolbar="mr-request-queue">
+              <label class="mr-pharm-search">
+                <?= mr_icon('search') ?>
+                <input type="search" placeholder="Search by number, patient or note" aria-label="Search requests" data-queue-search>
+              </label>
+              <div class="mr-queue-filters" role="group" aria-label="Filter requests">
+                <button type="button" class="is-active" data-queue-filter="waiting">Needs quote <span><?= $mr_wait_n ?></span></button>
+                <button type="button" data-queue-filter="quoted">Quote sent <span><?= count($mr_queue) - $mr_wait_n ?></span></button>
+                <button type="button" data-queue-filter="">All requests <span><?= count($mr_queue) ?></span></button>
               </div>
-              <?php endforeach; ?>
             </div>
 
-            <p class="mr-resp-grid__empty" data-request-empty<?= $mr_requests ? ' hidden' : '' ?> style="text-align: center; margin-top: 1rem;">
-              No pending requests right now.
+            <ul class="mr-queue mr-scroll" id="mr-request-queue">
+              <?php foreach ($mr_queue as $mr_r): ?>
+              <li class="mr-queue__row" data-status="<?= $mr_r['is_quoted'] ? 'quoted' : 'waiting' ?>" data-search="<?= htmlspecialchars(mb_strtolower('#' . $mr_r['prescription_id'] . ' ' . $mr_r['patient_first_name'] . ' ' . $mr_r['note'])) ?>">
+                <span class="mr-icon-badge mr-icon-badge--<?= $mr_r['is_quoted'] ? 'success' : 'accent' ?>">
+                  <?= mr_icon($mr_r['is_quoted'] ? 'checkmark' : 'pill') ?>
+                </span>
+                <div class="mr-queue__main">
+                  <a class="mr-queue__title" href="prescription-request.php?id=<?= $mr_r['prescription_id'] ?>">Prescription #<?= $mr_r['prescription_id'] ?></a>
+                  <span class="mr-queue__meta"><?= htmlspecialchars($mr_r['patient_first_name']) ?> &middot; <?= date('j M Y, g:i A', strtotime($mr_r['created_at'])) ?></span>
+                  <?php if ($mr_r['note']): ?><span class="mr-queue__meta"><?= htmlspecialchars($mr_r['note']) ?></span><?php endif; ?>
+                </div>
+                <span class="mr-queue__end">
+                  <?php if ($mr_r['is_quoted']): ?>
+                  <span class="mr-badge mr-badge--success mr-badge--case-normal">Quoted LKR <?= $mr_r['quoted_total_fmt'] ?></span>
+                  <a class="mr-icon-btn" href="prescription-request.php?id=<?= $mr_r['prescription_id'] ?>" title="View quote" aria-label="View quote for prescription #<?= $mr_r['prescription_id'] ?>"><?= mr_icon('visible') ?></a>
+                  <?php else: ?>
+                  <span class="mr-badge mr-badge--accent mr-badge--case-normal">Needs quote</span>
+                  <a class="mr-icon-btn mr-icon-btn--primary" href="prescription-request.php?id=<?= $mr_r['prescription_id'] ?>" title="Write a quote" aria-label="Write a quote for prescription #<?= $mr_r['prescription_id'] ?>"><?= mr_icon('edit') ?></a>
+                  <?php endif; ?>
+                </span>
+              </li>
+              <?php endforeach; ?>
+            </ul>
+            <p class="mr-muted mr-queue__none" data-queue-none hidden>No requests match.</p>
+
+            <p class="mr-resp-grid__empty" data-request-empty<?= $mr_requests ? ' hidden' : '' ?>>
+              <img class="mr-empty-art" src="presentation/assets/images/scenes/prescription-slip.webp" width="256" height="256" alt="">
+              No pending requests right now. New prescriptions from patients nearby appear here.
             </p>
           </section>
 
-          <section class="mr-card mr-dash-card">
+          <section class="mr-b-2 mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>Orders in progress</h2>
               <a href="orders.php">View all</a>
@@ -97,15 +102,15 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
               <div class="mr-order__head">
                 <div class="mr-order__id">
                   <span class="mr-icon-badge mr-icon-badge--info">
-                    <img src="presentation/assets/images/icons/filled/2d3fd7/delivery.png" alt="">
+                    <?= mr_icon('delivery') ?>
                   </span>
                   <div>
-                    <span class="mr-eyebrow mr-eyebrow--mono">#ORD-9921</span>
+                    <span class="mr-eyebrow">#ORD-9921</span>
                     <strong>Salbutamol Inhaler &times;2</strong>
                   </div>
                 </div>
                 <div class="mr-order__tags">
-                  <span class="mr-badge mr-badge--info">45 Baseline Rd</span>
+                  <span class="mr-badge mr-badge--info">Colombo 05</span>
                   <span class="mr-badge mr-badge--pill mr-badge--case-normal">ETA 15 min</span>
                 </div>
               </div>
@@ -121,10 +126,10 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
               <div class="mr-order__head">
                 <div class="mr-order__id">
                   <span class="mr-icon-badge mr-icon-badge--accent">
-                    <img src="presentation/assets/images/icons/filled/dd8e1c/pill.png" alt="">
+                    <?= mr_icon('pill') ?>
                   </span>
                   <div>
-                    <span class="mr-eyebrow mr-eyebrow--mono">#ORD-9925</span>
+                    <span class="mr-eyebrow">#ORD-9925</span>
                     <strong>Metformin 500mg, Atorvastatin 20mg</strong>
                   </div>
                 </div>
@@ -142,19 +147,17 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
             </article>
           </section>
 
-        </div>
 
-        <div class="mr-dash-col">
 
-          <section class="mr-card mr-dash-card">
+          <section class="mr-b-3 mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>Today's earnings</h2>
-              <span class="mr-eyebrow mr-eyebrow--mono">LKR 26,500.00</span>
+              <span class="mr-eyebrow">LKR 26,500.00</span>
             </div>
             <canvas id="mr-earnings-chart" height="180" role="img" aria-label="Hourly earnings for today"></canvas>
           </section>
 
-          <section class="mr-card mr-dash-card">
+          <section class="mr-b-4 mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>Today at a glance</h2>
             </div>
@@ -170,12 +173,12 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
               <span>Courier rating</span>
               <strong>
                 4.9
-                <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="" style="width: 14px; height: 14px; vertical-align: -1px;">
+                <?= mr_icon('star', 'mr-i--sm mr-star-on') ?>
               </strong>
             </div>
           </section>
 
-          <section class="mr-card mr-dash-card">
+          <section class="mr-b-5 mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>Substitution requests</h2>
               <span class="mr-badge mr-badge--info">1 pending</span>
@@ -191,17 +194,37 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
             </div>
           </section>
 
-        </div>
+          <?php
+            $mr_quoted  = array_filter($mr_requests, fn ($r) => $r['is_quoted']);
+            $mr_waiting = array_filter($mr_requests, fn ($r) => !$r['is_quoted']);
+            $mr_oldest  = $mr_waiting ? min(array_map(fn ($r) => strtotime($r['created_at']), $mr_waiting)) : null;
+            $mr_avg     = $mr_quoted ? array_sum(array_column($mr_quoted, 'quoted_total')) / count($mr_quoted) : 0;
+          ?>
+          <section class="mr-b-6 mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Your quotes</h2>
+              <span class="mr-eyebrow">Open requests</span>
+            </div>
+            <dl class="mr-modal__list">
+              <div><dt>Answered</dt><dd><?= count($mr_quoted) ?> of <?= count($mr_requests) ?></dd></div>
+              <div><dt>Waiting for your reply</dt><dd><?= count($mr_waiting) ?></dd></div>
+              <div><dt>Average quote</dt><dd>LKR <?= number_format($mr_avg, 2) ?></dd></div>
+              <div><dt>Oldest unanswered</dt><dd><?= $mr_oldest ? date('j M, g:i A', $mr_oldest) : 'None' ?></dd></div>
+            </dl>
+          </section>
+
+
+
       </div>
-    </main>
-  </div>
+    
+  
   <div class="mr-modal" id="mr-sub-edit-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
     <div class="mr-modal__card mr-card">
       <div class="mr-modal__head">
         <h2>Edit suggestion</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
@@ -215,7 +238,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
           </div>
         </label>
         <label class="mr-field">
-          <span>New Price</span>
+          <span>New price</span>
           <div class="mr-price-field mr-price-field--block">
             <span class="mr-price-field__prefix">LKR</span>
             <input type="text" inputmode="decimal" value="120.00">
@@ -223,7 +246,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
         </label>
         <label class="mr-field mr-field--span2">
           <span>Pharmacist note</span>
-          <textarea rows="2" placeholder="Why this is a suitable alternative...">Same active ingredient and strength.</textarea>
+          <textarea rows="2" placeholder="Why this is a suitable alternative…">Same active ingredient and strength.</textarea>
         </label>
 
         <div class="mr-modal__actions mr-field--span2">
@@ -240,7 +263,7 @@ $mr_csrf     = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '"
       <div class="mr-modal__head">
         <h2>Withdraw suggestion?</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 

@@ -1,12 +1,8 @@
 <?php
 $title = 'Settings — MedReach';
-$bodyClass = 'mr-page-profile';
+$bodyClass = 'mr-page mr-page-profile';
 $active = 'profile';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
           <h1>Settings</h1>
@@ -43,46 +39,46 @@ $active = 'profile';
 
             <form class="mr-auth-form mr-auth-form--grid" data-toast="Pharmacy details saved.">
               <label class="mr-field">
-                <span>Pharmacy Name</span>
+                <span>Pharmacy name</span>
                 <div class="mr-field__input">
                   <input type="text" value="Kollupitiya City Pharmacy">
                 </div>
               </label>
               <label class="mr-field">
-                <span>License Number</span>
+                <span>License number</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/lock--v1.png" alt="">
+                  <?= mr_icon('lock--v1', 'mr-field__icon') ?>
                   <input type="text" value="#LIC-992-PX" readonly>
                 </div>
               </label>
               <label class="mr-field mr-field--span2">
-                <span>Primary Address</span>
+                <span>Primary address</span>
                 <div class="mr-field__input">
                   <input type="text" value="142 Galle Road, Kollupitiya, Colombo 03">
                 </div>
               </label>
               <label class="mr-field">
-                <span>Phone Number</span>
+                <span>Phone number</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/phone.png" alt="">
+                  <?= mr_icon('phone', 'mr-field__icon') ?>
                   <input type="tel" value="+94 11 234 5678">
                 </div>
               </label>
               <label class="mr-field">
-                <span>Email Address</span>
+                <span>Email address</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/mail.png" alt="">
+                  <?= mr_icon('mail', 'mr-field__icon') ?>
                   <input type="email" value="contact@kollupitiyapharmacy.lk">
                 </div>
               </label>
               <label class="mr-field">
-                <span>Opening Time</span>
+                <span>Opening time</span>
                 <div class="mr-field__input">
                   <input type="time" value="08:00">
                 </div>
               </label>
               <label class="mr-field">
-                <span>Closing Time</span>
+                <span>Closing time</span>
                 <div class="mr-field__input">
                   <input type="time" value="20:00">
                 </div>
@@ -98,17 +94,17 @@ $active = 'profile';
             <div class="mr-policy-card__body">
               <div class="mr-policy-card__head">
                 <span class="mr-icon-badge mr-icon-badge--info">
-                  <img src="presentation/assets/images/icons/filled/0a7fb5/customer-support.png" alt="">
+                  <?= mr_icon('customer-support') ?>
                 </span>
                 <h2>Need assistance with MedReach?</h2>
               </div>
               <p>Our support team is available to help you with delivery workflows, substitution approvals, and cash settlement questions.</p>
             </div>
-            <button type="button" class="mr-btn mr-btn--dark mr-btn--sm" data-modal-open="mr-support-modal">Contact Support</button>
+            <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-modal-open="mr-support-modal">Contact support</button>
           </section>
 
           <section class="mr-card mr-dash-card mr-danger-card">
-            <h2>Danger Zone</h2>
+            <h2>Danger zone</h2>
             <p>Deactivating your pharmacy listing stops new prescriptions from being routed to you until you reactivate. This does not affect orders already in progress.</p>
             <button type="button" class="mr-btn mr-btn--danger-outline mr-btn--sm" data-modal-open="mr-deactivate-modal">Deactivate pharmacy listing</button>
           </section>
@@ -119,27 +115,27 @@ $active = 'profile';
 
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2>Notification Preferences</h2>
+              <h2>Notification preferences</h2>
             </div>
 
             <div class="mr-pharmacy-row">
-              <strong>Order Alerts</strong>
+              <strong>Order alerts</strong>
               <label class="mr-switch">
-                <input type="checkbox" aria-label="Order Alerts" checked>
+                <input type="checkbox" aria-label="Order alerts" checked>
                 <span class="mr-switch__track"></span>
               </label>
             </div>
             <div class="mr-pharmacy-row">
-              <strong>Substitution Responses</strong>
+              <strong>Substitution responses</strong>
               <label class="mr-switch">
-                <input type="checkbox" aria-label="Substitution Responses" checked>
+                <input type="checkbox" aria-label="Substitution responses" checked>
                 <span class="mr-switch__track"></span>
               </label>
             </div>
             <div class="mr-pharmacy-row">
-              <strong>Delivery Exceptions</strong>
+              <strong>Delivery exceptions</strong>
               <label class="mr-switch">
-                <input type="checkbox" aria-label="Delivery Exceptions">
+                <input type="checkbox" aria-label="Delivery exceptions">
                 <span class="mr-switch__track"></span>
               </label>
             </div>
@@ -147,65 +143,52 @@ $active = 'profile';
 
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2>Change Password</h2>
+              <h2>Change password</h2>
             </div>
 
             <form class="mr-auth-form" data-toast="Password updated.">
               <label class="mr-field">
-                <span>Current Password</span>
+                <span>Current password</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/lock--v1.png" alt="">
+                  <?= mr_icon('lock--v1', 'mr-field__icon') ?>
                   <input type="password" placeholder="Enter current password">
                 </div>
               </label>
               <label class="mr-field">
-                <span>New Password</span>
+                <span>New password</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/lock--v1.png" alt="">
+                  <?= mr_icon('lock--v1', 'mr-field__icon') ?>
                   <input type="password" placeholder="Enter new password">
                 </div>
               </label>
               <label class="mr-field">
-                <span>Confirm New Password</span>
+                <span>Confirm new password</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/lock--v1.png" alt="">
+                  <?= mr_icon('lock--v1', 'mr-field__icon') ?>
                   <input type="password" placeholder="Re-enter new password">
                 </div>
               </label>
-              <button type="submit" class="mr-btn mr-btn--primary mr-btn--sm">Update Password</button>
+              <button type="submit" class="mr-btn mr-btn--primary mr-btn--sm">Update password</button>
             </form>
           </section>
 
-          <section class="mr-card mr-notif-list">
-            <div class="mr-notif-list__section">
-              <span class="mr-eyebrow">Recent Login Activity</span>
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Sign-in and security</h2>
             </div>
-
-            <div class="mr-notif-item">
-              <span class="mr-icon-badge mr-icon-badge--success">
-                <img src="presentation/assets/images/icons/filled/1f9d6b/checkmark.png" alt="">
-              </span>
-              <span class="mr-notif-item__info">
-                <span class="mr-notif-item__title">Chrome on Windows &middot; Colombo, LK</span>
-              </span>
-              <span class="mr-badge mr-badge--success mr-badge--case-normal">This device</span>
-            </div>
-
-            <div class="mr-notif-item">
-              <span class="mr-icon-badge mr-icon-badge--muted">
-                <img src="presentation/assets/images/icons/filled/454655/document.png" alt="">
-              </span>
-              <span class="mr-notif-item__info">
-                <span class="mr-notif-item__title">Safari on iPhone &middot; Colombo, LK</span>
-              </span>
-              <span class="mr-notif-item__time">Yesterday</span>
-            </div>
+            <dl class="mr-modal__list">
+              <div><dt>Last signed in</dt><dd>Today, 9:12 AM</dd></div>
+              <div><dt>Password last changed</dt><dd>14 Oct 2026</dd></div>
+              <div><dt>Email verified</dt><dd>Yes</dd></div>
+            </dl>
+            <p class="mr-dash-card__lede">If you signed in on a shared computer, sign out there too.</p>
+            <a class="mr-btn mr-btn--ghost mr-btn--sm mr-btn--block" href="sign-out.php">Sign out of this device</a>
           </section>
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <div class="mr-modal" id="mr-deactivate-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
@@ -213,7 +196,7 @@ $active = 'profile';
       <div class="mr-modal__head">
         <h2>Deactivate pharmacy listing?</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 

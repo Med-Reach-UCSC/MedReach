@@ -3,10 +3,6 @@ $title = 'Earnings — MedReach';
 $charts = true;
 $active = 'earnings';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
           <h1>Earnings</h1>
@@ -34,7 +30,7 @@ $active = 'earnings';
             <div class="mr-dash-card__head">
               <h2>Settlement ledger</h2>
               <span class="mr-badge mr-badge--pill mr-badge--case-normal">
-                <img src="presentation/assets/images/icons/filled/454655/filter.png" alt="">
+                <?= mr_icon('filter') ?>
                 Filter
               </span>
             </div>
@@ -51,25 +47,25 @@ $active = 'earnings';
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="mr-eyebrow mr-eyebrow--mono">#ORD-8942</td>
+                    <td class="mr-eyebrow">#ORD-8942</td>
                     <td>Today, 14:32</td>
                     <td><span class="mr-badge mr-badge--success mr-badge--case-normal">Paid</span></td>
                     <td class="mr-pay-table__amount">LKR 4,250.00</td>
                   </tr>
                   <tr>
-                    <td class="mr-eyebrow mr-eyebrow--mono">#ORD-8941</td>
+                    <td class="mr-eyebrow">#ORD-8941</td>
                     <td>Yesterday, 09:15</td>
                     <td><span class="mr-badge mr-badge--success mr-badge--case-normal">Paid</span></td>
                     <td class="mr-pay-table__amount">LKR 1,120.50</td>
                   </tr>
                   <tr>
-                    <td class="mr-eyebrow mr-eyebrow--mono">#ORD-8939</td>
+                    <td class="mr-eyebrow">#ORD-8939</td>
                     <td>Oct 12, 16:45</td>
                     <td><span class="mr-badge mr-badge--success mr-badge--case-normal">Paid</span></td>
                     <td class="mr-pay-table__amount">LKR 8,400.25</td>
                   </tr>
                   <tr>
-                    <td class="mr-eyebrow mr-eyebrow--mono">#ORD-8935</td>
+                    <td class="mr-eyebrow">#ORD-8935</td>
                     <td>Oct 8, 11:20</td>
                     <td><span class="mr-badge mr-badge--accent mr-badge--case-normal">Pending</span></td>
                     <td class="mr-pay-table__amount">LKR 2,150.00</td>
@@ -82,11 +78,11 @@ $active = 'earnings';
               <span class="mr-pagination__count">Showing 1 to 4 of 4 entries</span>
               <nav class="mr-pagination__nav" aria-label="Ledger pages">
                 <button type="button" class="mr-pagination__btn" aria-disabled="true">
-                  <img src="presentation/assets/images/icons/filled/454655/back.png" alt="Previous">
+                  <?= mr_icon('back') ?><span class="mr-visually-hidden">Previous</span>
                 </button>
                 <span class="mr-pagination__btn is-active" aria-current="page">1</span>
                 <button type="button" class="mr-pagination__btn" aria-disabled="true">
-                  <img src="presentation/assets/images/icons/filled/454655/forward.png" alt="Next">
+                  <?= mr_icon('forward') ?><span class="mr-visually-hidden">Next</span>
                 </button>
               </nav>
             </div>
@@ -95,7 +91,7 @@ $active = 'earnings';
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>Revenue (30 days)</h2>
-              <span class="mr-eyebrow mr-eyebrow--mono">LKR 45,880 total</span>
+              <span class="mr-eyebrow">LKR 45,880 total</span>
             </div>
             <canvas id="mr-earnings-trend-chart" data-values="9600,11200,12450,12630" height="220" role="img" aria-label="Weekly revenue over the last 30 days"></canvas>
           </section>
@@ -149,7 +145,7 @@ $active = 'earnings';
                 <span>Lisinopril 10mg</span>
                 <strong>LKR 6,120</strong>
               </div>
-              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 62%; opacity: .8;"></div></div>
+              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 62%;"></div></div>
             </div>
 
             <div class="mr-med-stats__row">
@@ -157,34 +153,45 @@ $active = 'earnings';
                 <span>Atorvastatin 20mg</span>
                 <strong>LKR 4,850</strong>
               </div>
-              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 48%; opacity: .6;"></div></div>
+              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 48%;"></div></div>
             </div>
           </section>
 
           <section class="mr-card mr-policy-card">
             <div class="mr-policy-card__head">
               <span class="mr-icon-badge mr-icon-badge--info">
-                <img src="presentation/assets/images/icons/filled/0a7fb5/security-checked.png" alt="">
+                <?= mr_icon('security-checked') ?>
               </span>
-              <h2>Settlement Policy</h2>
+              <h2>Settlement policy</h2>
             </div>
             <p>Cash-on-delivery (COD) collections must be reconciled within 24 hours of successful delivery.</p>
 
             <ul class="mr-policy-card__list">
               <li>
-                <img src="presentation/assets/images/icons/filled/0a7fb5/checkmark.png" alt="">
+                <?= mr_icon('checkmark') ?>
                 Drivers collect cash at patient drop-off.
               </li>
               <li>
-                <img src="presentation/assets/images/icons/filled/0a7fb5/checkmark.png" alt="">
+                <?= mr_icon('checkmark') ?>
                 Riders hand collected cash over to the pharmacy against each order ID.
               </li>
             </ul>
 
-            <a href="policies.php#terms" class="mr-btn mr-btn--dark mr-btn--sm">View Full Policy</a>
+            <a href="policies.php#terms" class="mr-btn mr-btn--primary mr-btn--sm">View full policy</a>
+          </section>
+
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Payout details</h2>
+            </div>
+            <dl class="mr-modal__list">
+              <div><dt>Next payout</dt><dd>Mon, 23 Nov</dd></div>
+              <div><dt>Pending settlement</dt><dd>LKR 18,420.00</dd></div>
+              <div><dt>Paid to</dt><dd>Commercial Bank &middot;&middot;&middot;&middot; 4471</dd></div>
+            </dl>
           </section>
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  

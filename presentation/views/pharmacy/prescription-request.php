@@ -6,7 +6,7 @@ if (!$mr_request) {
 }
 
 $title     = 'Prescription #' . $mr_request['prescription_id'] . ' — MedReach';
-$bodyClass = 'mr-page-request';
+$bodyClass = 'mr-page mr-page-request';
 $active    = 'requests';
 
 $mr_error  = $flash && $flash['type'] === 'error' ? $flash : null;
@@ -15,28 +15,25 @@ $mr_old_in = fn (string $modal) => fn (string $key) => htmlspecialchars($mr_moda
 $mr_csrf   = '<input type="hidden" name="csrf" value="' . mr_csrf_token() . '">';
 $mr_action = 'prescription-request.php?id=' . $mr_request['prescription_id'];
 $mr_file_url = 'pharmacy-prescription-file.php?id=' . $mr_request['prescription_id'];
+$mr_is_pdf   = str_ends_with($mr_request['image_path'], '.pdf');
+$mr_minutes  = intdiv(time() - strtotime($mr_request['created_at']), 60);
+$mr_age      = $mr_minutes < 60 ? "$mr_minutes min" : ($mr_minutes < 1440 ? intdiv($mr_minutes, 60) . ' h ' . ($mr_minutes % 60) . ' min' : intdiv($mr_minutes, 1440) . (intdiv($mr_minutes, 1440) === 1 ? ' day' : ' days'));
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
-          <a class="mr-link mr-link--sm" href="orders.php">&larr; Back to orders</a>
-          <h1>Prescription #<?= $mr_request['prescription_id'] ?></h1>
+          <a class="mr-link mr-link--sm" href="pharmacy-dashboard.php">&larr; Back to requests</a>
+          <div class="mr-track-title">
+            <h1>Prescription #<?= $mr_request['prescription_id'] ?></h1>
+            <span class="mr-badge <?= $mr_request['is_quoted'] ? 'mr-badge--success' : 'mr-badge--accent' ?> mr-badge--case-normal">
+              <?= $mr_request['is_quoted'] ? 'Quote sent' : 'Waiting for your quote' ?>
+            </span>
+          </div>
         </div>
 
         <div class="mr-dash-header__actions">
-          <span class="mr-badge mr-badge--pill mr-badge--case-normal">
-            <img src="presentation/assets/images/icons/filled/454655/user.png" alt="">
-            <?= htmlspecialchars($mr_request['patient_first_name']) ?>
-          </span>
-          <span class="mr-badge mr-badge--pill mr-badge--case-normal">
-            <img src="presentation/assets/images/icons/filled/dd8e1c/clock.png" alt="">
-            <?= date('j M, g:i A', strtotime($mr_request['created_at'])) ?>
-          </span>
-          <button type="button" class="mr-icon-btn" aria-label="Print request" onclick="window.print()">
-            <img src="presentation/assets/images/icons/filled/454655/print.png" alt="">
+          <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" onclick="window.print()">
+            <?= mr_icon('print') ?>
+            Print
           </button>
         </div>
       </header>
@@ -51,34 +48,33 @@ $mr_file_url = 'pharmacy-prescription-file.php?id=' . $mr_request['prescription_
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>
-                <img class="mr-heading-icon" src="presentation/assets/images/icons/filled/2d3fd7/document.png" alt="">
-                Original Document
+                <?= mr_icon('document', 'mr-heading-icon') ?>
+                Prescription
               </h2>
-            </div>
-            <div class="mr-resp-rx">
-              <?php if (!str_ends_with($mr_request['image_path'], '.pdf')): ?>
-              <a class="mr-resp-rx__thumb mr-resp-rx__thumb--scan" href="<?= $mr_file_url ?>" target="_blank" rel="noopener">
-                <img src="<?= $mr_file_url ?>" alt="Prescription scan" onerror="this.closest('.mr-resp-rx__thumb').style.display='none'">
-              </a>
-              <?php endif; ?>
-              <div class="mr-resp-rx__body">
-                <p class="mr-resp-rx__meta">Patient: <?= htmlspecialchars($mr_request['patient_first_name']) ?></p>
-                <a class="mr-btn mr-btn--ghost mr-btn--sm" href="<?= $mr_file_url ?>" target="_blank" rel="noopener">View file</a>
+              <div class="mr-rx-viewer__tools">
+                <?php if (!$mr_is_pdf): ?>
+                <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-rx-rotate>Rotate</button>
+                <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-rx-zoom aria-pressed="false">Zoom</button>
+                <?php endif; ?>
+                <a class="mr-btn mr-btn--ghost mr-btn--sm" href="<?= $mr_file_url ?>" target="_blank" rel="noopener">Open full size</a>
               </div>
             </div>
-          </section>
 
-          <?php if ($mr_request['note']): ?>
-          <section class="mr-card mr-help-card mr-help-card--alert">
-            <span class="mr-icon-badge mr-icon-badge--info">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/chat.png" alt="">
-            </span>
-            <div>
-              <strong class="mr-eyebrow mr-eyebrow--mono">Patient Note</strong>
-              <p><?= htmlspecialchars($mr_request['note']) ?></p>
+            <div class="mr-rx-note<?= $mr_request['note'] ? '' : ' mr-rx-note--empty' ?>">
+              <?= mr_icon('chat') ?>
+              <p><?= $mr_request['note'] ? htmlspecialchars($mr_request['note']) : 'No note from the patient.' ?></p>
+            </div>
+
+            <div class="mr-rx-viewer" data-rx-viewer>
+              <?php if ($mr_is_pdf): ?>
+              <object class="mr-rx-viewer__pdf" data="<?= $mr_file_url ?>" type="application/pdf">
+                <a href="<?= $mr_file_url ?>" target="_blank" rel="noopener">Open the PDF</a>
+              </object>
+              <?php else: ?>
+              <img class="mr-rx-viewer__img" src="<?= $mr_file_url ?>" alt="Prescription for <?= htmlspecialchars($mr_request['patient_first_name']) ?>" data-skeleton>
+              <?php endif; ?>
             </div>
           </section>
-          <?php endif; ?>
 
         </div>
 
@@ -86,21 +82,24 @@ $mr_file_url = 'pharmacy-prescription-file.php?id=' . $mr_request['prescription_
 
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2>Your Quote</h2>
+              <h2>Your quote</h2>
+              <?php if ($mr_request['is_quoted']): ?>
+              <span class="mr-eyebrow">LKR <?= $mr_request['quoted_total_fmt'] ?></span>
+              <?php endif; ?>
             </div>
 
             <?php if ($mr_request['is_quoted']): ?>
 
-              <div class="mr-order-row">
-                <span class="mr-icon-badge mr-icon-badge--success">
-                  <img src="presentation/assets/images/icons/filled/1f9d6b/checkmark.png" alt="">
-                </span>
-                <div class="mr-order-row__info">
-                  <strong>Quote sent</strong>
-                  <span class="mr-eyebrow mr-eyebrow--mono">LKR <?= $mr_request['quoted_total_fmt'] ?></span>
-                </div>
+              <ul class="mr-quote-lines">
+                <?php foreach (preg_split('/\R/', trim($mr_request['quoted_items'])) as $mr_line): ?>
+                <li><?= htmlspecialchars($mr_line) ?></li>
+                <?php endforeach; ?>
+              </ul>
+              <div class="mr-order-lines__row mr-order-lines__row--total">
+                <span>Total</span>
+                <i class="mr-order-lines__rule"></i>
+                <strong>LKR <?= $mr_request['quoted_total_fmt'] ?></strong>
               </div>
-              <p style="white-space: pre-line;"><?= nl2br(htmlspecialchars($mr_request['quoted_items'])) ?></p>
 
               <div class="mr-request-card__actions">
                 <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-open="mr-quote-edit-modal" data-fill="<?= htmlspecialchars(json_encode(['quoted_items' => $mr_request['quoted_items'], 'quoted_total' => $mr_request['quoted_total']])) ?>">Edit quote</button>
@@ -116,15 +115,16 @@ $mr_file_url = 'pharmacy-prescription-file.php?id=' . $mr_request['prescription_
               <?php if ($mr_modal === 'mr-quote-create-form') { $flash = $mr_error; require __DIR__ . '/../partials/auth-flash.php'; } ?>
               <?php $mr_old = $mr_old_in('mr-quote-create-form'); ?>
 
-              <form class="mr-auth-form" method="post" action="<?= $mr_action ?>">
+              <form class="mr-auth-form" method="post" action="<?= $mr_action ?>" data-quote-form>
                 <?= $mr_csrf ?>
                 <input type="hidden" name="prescription_id" value="<?= $mr_request['prescription_id'] ?>">
                 <input type="hidden" name="action" value="send">
                 <label class="mr-field">
-                  <span>Medicines &amp; prices (one per line)</span>
+                  <span>Medicines and prices, one per line</span>
                   <div class="mr-field__input">
-                    <textarea name="quoted_items" rows="6" maxlength="2000" required placeholder="Amoxicillin 500mg x30 - LKR 850.00&#10;Atorvastatin 20mg x30 - LKR 1200.00"><?= $mr_old('quoted_items') ?></textarea>
+                    <textarea name="quoted_items" rows="5" maxlength="2000" required placeholder="Amoxicillin 500mg x30 - LKR 850.00&#10;Atorvastatin 20mg x30 - LKR 1200.00"><?= $mr_old('quoted_items') ?></textarea>
                   </div>
+                  <small class="mr-field__hint">End each line with its price. The total fills in for you.</small>
                 </label>
                 <label class="mr-field">
                   <span>Total price</span>
@@ -133,18 +133,35 @@ $mr_file_url = 'pharmacy-prescription-file.php?id=' . $mr_request['prescription_
                     <input type="text" name="quoted_total" inputmode="decimal" pattern="\d{1,7}(\.\d{1,2})?" maxlength="10" required placeholder="0.00" value="<?= $mr_old('quoted_total') ?>">
                   </div>
                 </label>
-                <div class="mr-field--span2">
-                  <button type="submit" class="mr-btn mr-btn--dark mr-btn--sm">Send quote</button>
-                </div>
+                <button type="submit" class="mr-btn mr-btn--primary mr-btn--block">Send quote</button>
               </form>
 
             <?php endif; ?>
           </section>
 
+          <section class="mr-card mr-dash-card">
+            <h2>Request details</h2>
+            <dl class="mr-modal__list">
+              <div><dt>Patient</dt><dd><?= htmlspecialchars($mr_request['patient_first_name']) ?></dd></div>
+              <div><dt>Received</dt><dd><?= date('j M Y, g:i A', strtotime($mr_request['created_at'])) ?></dd></div>
+              <div><dt>Open for</dt><dd><?= $mr_age ?></dd></div>
+              <div><dt>File</dt><dd><?= $mr_is_pdf ? 'PDF' : 'Photo' ?></dd></div>
+            </dl>
+          </section>
+
+          <section class="mr-card mr-dash-card">
+            <h2>Before you send a quote</h2>
+            <ul class="mr-auth-features">
+              <li><?= mr_icon('checkmark') ?> Match the medicine name and strength on the prescription</li>
+              <li><?= mr_icon('checkmark') ?> Say clearly if you are offering a substitute</li>
+              <li><?= mr_icon('checkmark') ?> Price every item you can supply, per pack</li>
+            </ul>
+          </section>
+
         </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <div class="mr-modal<?= $mr_modal === 'mr-quote-edit-modal' ? ' is-open' : '' ?>" id="mr-quote-edit-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
@@ -152,7 +169,7 @@ $mr_file_url = 'pharmacy-prescription-file.php?id=' . $mr_request['prescription_
       <div class="mr-modal__head">
         <h2>Edit your quote</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
