@@ -3,10 +3,6 @@ $title = 'Earnings — MedReach';
 $charts = true;
 $active = 'earnings';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
           <h1>Earnings</h1>
@@ -38,7 +34,7 @@ $active = 'earnings';
             <div class="mr-dash-card__head">
               <h2>Completed deliveries</h2>
               <span class="mr-badge mr-badge--pill mr-badge--case-normal">
-                <img src="presentation/assets/images/icons/filled/454655/filter.png" alt="">
+                <?= mr_icon('filter') ?>
                 Filter
               </span>
             </div>
@@ -56,28 +52,28 @@ $active = 'earnings';
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="mr-eyebrow mr-eyebrow--mono">#ORD-8832</td>
+                    <td class="mr-eyebrow">#ORD-8832</td>
                     <td>Today, 14:30</td>
                     <td>CarePlus Pharma</td>
                     <td class="mr-pay-table__amount">LKR 450.00</td>
                     <td><span class="mr-badge mr-badge--success mr-badge--case-normal">Delivered</span></td>
                   </tr>
                   <tr>
-                    <td class="mr-eyebrow mr-eyebrow--mono">#ORD-8831</td>
+                    <td class="mr-eyebrow">#ORD-8831</td>
                     <td>Today, 11:15</td>
                     <td>MediTrust LK</td>
                     <td class="mr-pay-table__amount">LKR 600.00</td>
                     <td><span class="mr-badge mr-badge--success mr-badge--case-normal">Delivered</span></td>
                   </tr>
                   <tr>
-                    <td class="mr-eyebrow mr-eyebrow--mono">#ORD-8829</td>
+                    <td class="mr-eyebrow">#ORD-8829</td>
                     <td>Today, 09:40</td>
                     <td>City Health Pharmacy</td>
                     <td class="mr-pay-table__amount">LKR 350.00</td>
                     <td><span class="mr-badge mr-badge--success mr-badge--case-normal">Delivered</span></td>
                   </tr>
                   <tr>
-                    <td class="mr-eyebrow mr-eyebrow--mono">#ORD-8790</td>
+                    <td class="mr-eyebrow">#ORD-8790</td>
                     <td>Yesterday</td>
                     <td>CarePlus Pharma</td>
                     <td class="mr-pay-table__amount">LKR 750.00</td>
@@ -91,11 +87,11 @@ $active = 'earnings';
               <span class="mr-pagination__count">Showing 1 to 4 of 4 entries</span>
               <nav class="mr-pagination__nav" aria-label="Ledger pages">
                 <button type="button" class="mr-pagination__btn" aria-disabled="true">
-                  <img src="presentation/assets/images/icons/filled/454655/back.png" alt="Previous">
+                  <?= mr_icon('back') ?><span class="mr-visually-hidden">Previous</span>
                 </button>
                 <span class="mr-pagination__btn is-active" aria-current="page">1</span>
                 <button type="button" class="mr-pagination__btn" aria-disabled="true">
-                  <img src="presentation/assets/images/icons/filled/454655/forward.png" alt="Next">
+                  <?= mr_icon('forward') ?><span class="mr-visually-hidden">Next</span>
                 </button>
               </nav>
             </div>
@@ -104,7 +100,7 @@ $active = 'earnings';
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>Revenue trend</h2>
-              <span class="mr-eyebrow mr-eyebrow--mono">LKR 43,900 this month</span>
+              <span class="mr-eyebrow">LKR 43,900 this month</span>
             </div>
             <canvas id="mr-earnings-trend-chart" data-values="9400,11300,11600,11600" height="220" role="img" aria-label="Weekly revenue trend"></canvas>
           </section>
@@ -141,7 +137,7 @@ $active = 'earnings';
               <strong>LKR 3,400</strong>
             </div>
 
-            <button type="button" class="mr-btn mr-btn--dark mr-btn--sm" data-modal-open="mr-cashout-modal">Cash out summary</button>
+            <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-modal-open="mr-cashout-modal">Cash out summary</button>
           </section>
 
           <section class="mr-card mr-med-stats">
@@ -160,7 +156,7 @@ $active = 'earnings';
                 <span>MediTrust LK</span>
                 <strong>LKR 3,220</strong>
               </div>
-              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 62%; opacity: .8;"></div></div>
+              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 62%;"></div></div>
             </div>
 
             <div class="mr-med-stats__row">
@@ -168,7 +164,7 @@ $active = 'earnings';
                 <span>City Health Pharmacy</span>
                 <strong>LKR 2,150</strong>
               </div>
-              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 42%; opacity: .6;"></div></div>
+              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: 42%;"></div></div>
             </div>
           </section>
 
@@ -191,10 +187,22 @@ $active = 'earnings';
             </div>
           </section>
 
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Cash on hand</h2>
+            </div>
+            <dl class="mr-modal__list">
+              <div><dt>Collected today</dt><dd>LKR 4,380.00</dd></div>
+              <div><dt>Handed to pharmacies</dt><dd>LKR 3,280.00</dd></div>
+              <div><dt>Still with you</dt><dd>LKR 1,100.00</dd></div>
+            </dl>
+            <p class="mr-muted">Hand cash to the pharmacy against each order ID before your shift ends.</p>
+          </section>
+
         </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <div class="mr-modal" id="mr-cashout-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
@@ -202,7 +210,7 @@ $active = 'earnings';
       <div class="mr-modal__head">
         <h2>Cash out summary</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 

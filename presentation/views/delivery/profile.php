@@ -1,12 +1,8 @@
 <?php
 $title = 'Profile — MedReach';
-$bodyClass = 'mr-page-profile';
+$bodyClass = 'mr-page mr-page-profile';
 $active = 'profile';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
           <h1>Profile</h1>
@@ -43,33 +39,33 @@ $active = 'profile';
 
             <form class="mr-auth-form mr-auth-form--grid" data-toast="Profile saved.">
               <label class="mr-field">
-                <span>First Name</span>
+                <span>First name</span>
                 <div class="mr-field__input">
                   <input type="text" value="Kasun" required>
                 </div>
               </label>
               <label class="mr-field">
-                <span>Last Name</span>
+                <span>Last name</span>
                 <div class="mr-field__input">
                   <input type="text" value="Perera" required>
                 </div>
               </label>
               <label class="mr-field">
-                <span>Phone Number</span>
+                <span>Phone number</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/phone.png" alt="">
+                  <?= mr_icon('phone', 'mr-field__icon') ?>
                   <input type="tel" value="+94 77 123 4567" required>
                 </div>
               </label>
               <label class="mr-field">
-                <span>NIC Number</span>
+                <span>NIC number</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/lock--v1.png" alt="">
+                  <?= mr_icon('lock--v1', 'mr-field__icon') ?>
                   <input type="text" value="199512345678" readonly>
                 </div>
               </label>
               <label class="mr-field">
-                <span>Vehicle Type</span>
+                <span>Vehicle type</span>
                 <div class="mr-field__input">
                   <select required>
                     <option value="motorbike" selected>Motorbike</option>
@@ -80,7 +76,7 @@ $active = 'profile';
                 </div>
               </label>
               <label class="mr-field">
-                <span>Vehicle Number</span>
+                <span>Vehicle number</span>
                 <div class="mr-field__input">
                   <input type="text" value="WP BCD-4521" required>
                 </div>
@@ -93,7 +89,7 @@ $active = 'profile';
           </section>
 
           <section class="mr-card mr-dash-card mr-danger-card">
-            <h2>Danger Zone</h2>
+            <h2>Danger zone</h2>
             <p>Deactivating your account stops new delivery requests and signs you out. Finish any delivery in progress first.</p>
             <button type="button" class="mr-btn mr-btn--danger-outline mr-btn--sm" data-modal-open="mr-deactivate-modal">Deactivate account</button>
           </section>
@@ -102,12 +98,33 @@ $active = 'profile';
 
         <div class="mr-dash-col">
 
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>This week</h2>
+              <a href="delivery-earnings.php">Earnings</a>
+            </div>
+            <dl class="mr-modal__list">
+              <div><dt>Deliveries completed</dt><dd>18</dd></div>
+              <div><dt>Cash handed over to pharmacies</dt><dd>LKR 38,400</dd></div>
+              <div><dt>Your delivery fees</dt><dd>LKR 11,600</dd></div>
+            </dl>
+          </section>
+
           <?php require __DIR__ . '/../partials/change-password.php'; ?>
+
+          <section class="mr-card mr-dash-card">
+            <h2>Before each shift</h2>
+            <ul class="mr-auth-features">
+              <li><?= mr_icon('checkmark') ?> Carry change for cash on delivery orders</li>
+              <li><?= mr_icon('checkmark') ?> Keep medicine bags sealed until handover</li>
+              <li><?= mr_icon('checkmark') ?> Hand collected cash to the pharmacy against each order ID</li>
+            </ul>
+          </section>
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <div class="mr-modal" id="mr-deactivate-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
@@ -115,7 +132,7 @@ $active = 'profile';
       <div class="mr-modal__head">
         <h2>Deactivate account?</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
