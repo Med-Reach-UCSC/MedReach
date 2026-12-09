@@ -139,6 +139,30 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
+  var choices = document.querySelectorAll('[data-pay-choice]');
+  function sync() {
+    var picked = document.querySelector('[data-pay-choice]:checked');
+    if (!picked) return;
+    document.querySelectorAll('[data-pay-panel]').forEach(function (panel) {
+      panel.hidden = panel.dataset.payPanel !== picked.value;
+    });
+    document.querySelectorAll('[data-pay-label]').forEach(function (el) { el.textContent = picked.dataset.payChoice; });
+  }
+  choices.forEach(function (c) { c.addEventListener('change', sync); });
+  sync();
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-requires]').forEach(function (btn) {
+    var box = btn.form && btn.form.elements[btn.dataset.requires];
+    if (!box) return;
+    var sync = function () { btn.disabled = !box.checked; };
+    box.addEventListener('change', sync);
+    sync();
+  });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
   var filters = document.querySelector('.mr-resp-filters');
   var grid = document.querySelector('.mr-resp-grid');
   if (!filters || !grid) return;
@@ -318,11 +342,8 @@ document.addEventListener('DOMContentLoaded', function () {
     card.querySelectorAll('.mr-star-rating__btn').forEach(function (star, index) {
       star.addEventListener('click', function () {
         var rating = index + 1;
-        var stars = card.querySelectorAll('.mr-star-rating__btn img');
-        stars.forEach(function (img, i) {
-          img.src = i < rating
-            ? 'presentation/assets/images/icons/filled/dd8e1c/star.png'
-            : 'presentation/assets/images/icons/outline/c5c5d8/star.png';
+        card.querySelectorAll('.mr-star-rating__btn').forEach(function (btn, i) {
+          btn.classList.toggle('is-on', i < rating);
         });
         card.querySelector('.mr-star-rating').dataset.rating = rating;
       });
@@ -691,28 +712,101 @@ function mrColor(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
-function mrBar(canvas, labels, data, maxBarThickness, prefix) {
-  var yTicks = { color: mrColor('--mr-color-text-muted') };
-  if (prefix) yTicks.callback = function (v) { return prefix + v; };
+function mrChartDefaults() {
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = mrColor('--mr-color-text-muted');
+  var tip = Chart.defaults.plugins.tooltip;
+  tip.backgroundColor = '#141A2E';
+  tip.titleColor = '#FFFFFF';
+  tip.bodyColor = '#E8EBF7';
+  tip.padding = 10;
+  tip.cornerRadius = 10;
+  tip.displayColors = false;
+  tip.titleFont = { weight: '600' };
+}
 
+function mrMoney(prefix) {
+  return function (v) { return prefix ? prefix + Number(v).toLocaleString() : Number(v).toLocaleString(); };
+}
+
+// Bars: soft tint for every bar, full brand colour on the peak so the eye lands on it.
+function mrBar(canvas, labels, data, maxBarThickness, prefix) {
+  var peak = data.indexOf(Math.max.apply(null, data));
   return new Chart(canvas, {
     type: 'bar',
     data: {
       labels: labels,
       datasets: [{
         data: data,
-        backgroundColor: mrColor('--mr-color-primary'),
-        hoverBackgroundColor: mrColor('--mr-color-primary-dark'),
-        borderRadius: 6,
+        backgroundColor: function (ctx) { return ctx.dataIndex === peak ? mrColor('--mr-color-primary') : mrColor('--mr-chart-soft'); },
+        hoverBackgroundColor: mrColor('--mr-color-primary'),
+        borderRadius: { topLeft: 8, topRight: 8 },
+        borderSkipped: 'start',
         maxBarThickness: maxBarThickness
       }]
     },
     options: {
       responsive: true,
-      plugins: { legend: { display: false } },
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: function (c) { return mrMoney(prefix)(c.parsed.y); } } }
+      },
       scales: {
-        x: { grid: { display: false }, ticks: { color: mrColor('--mr-color-text-muted') } },
-        y: { grid: { color: mrColor('--mr-color-border') }, ticks: yTicks }
+        x: { grid: { display: false }, border: { display: false } },
+        y: {
+          beginAtZero: true, suggestedMax: 4, border: { display: false },
+          grid: { color: function () { return mrColor('--mr-color-border'); }, drawTicks: false },
+          ticks: { padding: 8, precision: 0, maxTicksLimit: 5, callback: prefix ? function (v) { return v >= 1000 ? (v / 1000) + 'k' : v; } : undefined }
+        }
+      }
+    }
+  });
+}
+
+// Change over time: one smooth line with a fading area and a dot on the latest value.
+function mrLine(canvas, labels, data, prefix) {
+  return new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        data: data,
+        borderColor: function () { return mrColor('--mr-color-primary'); },
+        borderWidth: 2,
+        tension: 0.35,
+        fill: 'start',
+        backgroundColor: function (ctx) {
+          var area = ctx.chart.chartArea;
+          if (!area) return 'transparent';
+          var g = ctx.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+          g.addColorStop(0, mrColor('--mr-chart-fill'));
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          return g;
+        },
+        pointRadius: function (ctx) { return ctx.dataIndex === data.length - 1 ? 5 : 0; },
+        pointHoverRadius: 6,
+        pointBackgroundColor: function () { return mrColor('--mr-color-primary'); },
+        pointBorderColor: function () { return mrColor('--mr-surface'); },
+        pointBorderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: function (c) { return mrMoney(prefix)(c.parsed.y); } } }
+      },
+      scales: {
+        x: { grid: { display: false }, border: { display: false } },
+        y: {
+          beginAtZero: true, border: { display: false },
+          grid: { color: function () { return mrColor('--mr-color-border'); }, drawTicks: false },
+          ticks: { padding: 8, maxTicksLimit: 5, callback: function (v) { return v >= 1000 ? (v / 1000) + 'k' : v; } }
+        }
       }
     }
   });
@@ -723,31 +817,32 @@ function mrDoughnut(canvas, data, colors, labels) {
     type: 'doughnut',
     data: {
       labels: labels,
-      datasets: [{ data: data, backgroundColor: colors, borderWidth: 0 }]
+      datasets: [{ data: data, backgroundColor: colors, borderWidth: 0, borderRadius: 8, spacing: data.length > 2 ? 3 : 0 }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: '75%',
-      plugins: { legend: { display: false }, tooltip: { enabled: false } }
+      cutout: '76%',
+      plugins: { legend: { display: false }, tooltip: { enabled: !!labels && data.length > 2 } }
     }
   });
 }
 
 document.addEventListener('DOMContentLoaded', function () {
   if (typeof Chart === 'undefined') return;
+  mrChartDefaults();
 
   var primary = mrColor('--mr-color-primary');
-  var track = '#e9e7f3';
+  var track = mrColor('--mr-color-muted-strong');
   var charts = {
     'mr-earnings-chart': function (canvas) {
       mrBar(canvas, ['8a', '10a', '12p', '2p', '4p', '6p'], [1200, 2600, 4800, 9400, 6100, 2400], 36, 'LKR ');
     },
     'mr-network-chart': function (canvas) {
-      mrBar(canvas, ['Q1', 'Q2', 'Q3', 'Q4'], [60, 140, 190, 240], 48);
+      mrBar(canvas, canvas.dataset.labels.split('|'), canvas.dataset.values.split(',').map(Number), 40);
     },
     'mr-earnings-trend-chart': function (canvas) {
-      mrBar(canvas, ['Week 1', 'Week 2', 'Week 3', 'Week 4'], canvas.dataset.values.split(',').map(Number), 56, 'LKR ');
+      mrLine(canvas, ['Week 1', 'Week 2', 'Week 3', 'Week 4'], canvas.dataset.values.split(',').map(Number), 'LKR ');
     },
     'mr-spend-chart': function (canvas) {
       mrDoughnut(canvas, [3650, 1200], [primary, track], ['Completed', 'Pending']);
@@ -757,13 +852,29 @@ document.addEventListener('DOMContentLoaded', function () {
       mrDoughnut(canvas, [percent, 100 - percent], [primary, track], ['Earned', 'Remaining']);
     },
     'mr-role-chart': function (canvas) {
-      mrDoughnut(canvas, canvas.dataset.values.split(',').map(Number), [primary, '#bdc2ff', mrColor('--mr-color-accent'), mrColor('--mr-color-text-muted')], ['Patients', 'Pharmacists', 'Delivery', 'Admins']);
+      mrDoughnut(canvas, canvas.dataset.values.split(',').map(Number), [primary, mrColor('--mr-color-cyan'), mrColor('--mr-color-violet'), mrColor('--mr-color-accent')], ['Patients', 'Pharmacists', 'Delivery', 'System admins']);
     },
   };
 
+  var palette = [primary, mrColor('--mr-color-cyan'), mrColor('--mr-color-violet'), mrColor('--mr-color-accent')];
+  document.querySelectorAll('canvas[data-chart]').forEach(function (canvas) {
+    var labels = canvas.dataset.labels.split('|');
+    var values = canvas.dataset.values.split(',').map(Number);
+    charts[canvas.id] = canvas.dataset.chart === 'doughnut'
+      ? function () { mrDoughnut(canvas, values, canvas.dataset.colors ? canvas.dataset.colors.split(',').map(mrColor) : palette.slice(0, values.length), labels); }
+      : function () { mrBar(canvas, labels, values, 40, canvas.dataset.prefix || ''); };
+  });
+
   Object.keys(charts).forEach(function (id) {
     var canvas = document.getElementById(id);
-    if (canvas) charts[id](canvas);
+    if (!canvas) return;
+    if (canvas.closest('.mr-spend-ring') === null) {
+      var frame = document.createElement('div');
+      frame.className = 'mr-chart';
+      canvas.parentNode.insertBefore(frame, canvas);
+      frame.appendChild(canvas);
+    }
+    charts[id](canvas);
   });
 });
 
@@ -851,7 +962,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!canvas || !slider || typeof Chart === 'undefined') return;
 
     var value = parseFloat(slider.value);
-    var chart = mrDoughnut(canvas, [value, max - value], [mrColor(colorToken), '#e9e7f3']);
+    var chart = mrDoughnut(canvas, [value, max - value], [mrColor(colorToken), mrColor('--mr-color-muted-strong')]);
 
     var label = canvas.closest('.mr-spend-ring').querySelector('.mr-spend-ring__inner strong');
 
@@ -987,8 +1098,19 @@ document.addEventListener('invalid', function (e) {
   el.setAttribute('aria-invalid', 'true');
   el.setAttribute('aria-describedby', error.id);
   var active = document.activeElement;
-  if (!active || !active.matches(':invalid')) el.focus();
+  if (!mrBlurCheck && (!active || !active.matches(':invalid'))) el.focus();
 }, true);
+
+var mrBlurCheck = false;
+
+// Check a field when the user leaves it, but only once they've typed something.
+document.addEventListener('focusout', function (e) {
+  var el = e.target;
+  if (!el.form || !el.willValidate || el.type === 'checkbox' || !el.value) return;
+  mrBlurCheck = true;
+  el.checkValidity();
+  mrBlurCheck = false;
+});
 
 ['input', 'change'].forEach(function (type) {
   document.addEventListener(type, function (e) {
@@ -1037,18 +1159,487 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.className = 'mr-field__reveal';
     btn.setAttribute('aria-pressed', 'false');
     btn.setAttribute('aria-label', 'Show password');
-    var icon = document.createElement('img');
-    icon.src = 'presentation/assets/images/icons/filled/757687/visible.png';
-    icon.alt = '';
-    btn.appendChild(icon);
+    btn.innerHTML = mrIcon('visible');
     btn.addEventListener('click', function () {
       var show = input.type === 'password';
       input.type = show ? 'text' : 'password';
-      icon.src = 'presentation/assets/images/icons/filled/757687/' + (show ? 'hide' : 'visible') + '.png';
+      btn.innerHTML = mrIcon(show ? 'hide' : 'visible');
       btn.setAttribute('aria-pressed', show ? 'true' : 'false');
       btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
     });
     input.after(btn);
     input.classList.add('mr-field__input--has-reveal');
   });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  var time = document.querySelector('[data-clock-time]');
+  var date = document.querySelector('[data-clock-date]');
+  var since = document.querySelectorAll('[data-elapsed-since]');
+
+  function tick() {
+    var now = new Date();
+    if (time) time.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (date) date.textContent = now.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+    since.forEach(function (el) {
+      var mins = Math.max(0, Math.floor((now / 1000 - el.dataset.elapsedSince) / 60));
+      el.textContent = mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min';
+    });
+  }
+
+  if (time || since.length) {
+    tick();
+    setInterval(tick, 15000);
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-task-checks]').forEach(function (list) {
+    var count = list.closest('section').querySelector('[data-check-count]');
+    var boxes = list.querySelectorAll('input');
+    var key = 'mr-checks-' + list.dataset.taskChecks;
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key)) || []; } catch (err) {}
+
+    var gate = document.querySelector('[data-checks-gate="' + list.dataset.taskChecks + '"]');
+
+    function update() {
+      var done = list.querySelectorAll('input:checked').length;
+      if (count) count.textContent = done + '/' + boxes.length;
+      if (gate) gate.disabled = done < boxes.length;
+    }
+
+    boxes.forEach(function (box, i) { box.checked = saved[i] === true; });
+    update();
+    list.addEventListener('change', function () {
+      update();
+      try {
+        localStorage.setItem(key, JSON.stringify(Array.prototype.map.call(boxes, function (b) { return b.checked; })));
+      } catch (err) {}
+    });
+  });
+});
+
+// Runs after per-form handlers, so forms that cancel their own submit are skipped.
+document.addEventListener('submit', function (e) {
+  var form = e.target;
+  if (e.defaultPrevented) return;
+  if (form.dataset.busy) {
+    e.preventDefault();
+    return;
+  }
+  form.dataset.busy = 'true';
+  var btn = e.submitter || form.querySelector('[type="submit"]');
+  if (btn) {
+    btn.classList.add('is-loading');
+    btn.setAttribute('aria-busy', 'true');
+  }
+  setTimeout(function () { mrResetBusy(form); }, 10000);
+});
+
+function mrResetBusy(form) {
+  delete form.dataset.busy;
+  form.querySelectorAll('.is-loading').forEach(function (btn) {
+    btn.classList.remove('is-loading');
+    btn.removeAttribute('aria-busy');
+  });
+}
+
+window.addEventListener('pageshow', function () {
+  document.querySelectorAll('form[data-busy]').forEach(mrResetBusy);
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('img[data-skeleton]').forEach(function (img) {
+    if (img.complete) return;
+    var box = img.parentElement;
+    box.classList.add('mr-skeleton');
+    img.addEventListener('load', function () { box.classList.remove('mr-skeleton'); });
+    img.addEventListener('error', function () { box.classList.remove('mr-skeleton'); });
+  });
+});
+
+function mrTokens() {
+  var style = getComputedStyle(document.documentElement);
+  var out = {};
+  Array.prototype.forEach.call(style, function (name) {
+    if (name.indexOf('--mr-color-') === 0 && name !== '--mr-color-primary-text') out[name] = style.getPropertyValue(name).trim();
+  });
+  return out;
+}
+
+// Charts read token colours once at draw time, so swap old values for new ones on theme change.
+function mrRecolorCharts(before, after) {
+  if (typeof Chart === 'undefined') return;
+  var map = {};
+  Object.keys(before).forEach(function (k) { map[before[k]] = after[k]; });
+  function swap(v) {
+    if (Array.isArray(v)) return v.map(swap);
+    return typeof v === 'string' && map[v] ? map[v] : v;
+  }
+  Object.values(Chart.instances).forEach(function (chart) {
+    chart.data.datasets.forEach(function (ds) {
+      ds.backgroundColor = swap(ds.backgroundColor);
+      ds.hoverBackgroundColor = swap(ds.hoverBackgroundColor);
+    });
+    Object.values(chart.options.scales || {}).forEach(function (scale) {
+      if (scale.ticks) scale.ticks.color = swap(scale.ticks.color);
+      if (scale.grid) scale.grid.color = swap(scale.grid.color);
+    });
+    chart.update('none');
+  });
+}
+
+function mrSetTheme(theme, save) {
+  var before = mrTokens();
+  document.documentElement.dataset.theme = theme;
+  if (save) {
+    try { localStorage.setItem('mr-theme', theme); } catch (e) {}
+  }
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  });
+  mrRecolorCharts(before, mrTokens());
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  mrSetTheme(document.documentElement.dataset.theme, false);
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      mrSetTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+  });
+
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem('mr-theme'); } catch (err) {}
+    if (!saved) mrSetTheme(e.matches ? 'dark' : 'light', false);
+  });
+});
+
+// Builds a PDF whose pages are JPEG images; DCTDecode lets the JPEG bytes go in unchanged.
+function mrJpegPdf(images) {
+  var enc = new TextEncoder();
+  var parts = [];
+  var offsets = [];
+  var length = 0;
+  function push(x) {
+    var bytes = typeof x === 'string' ? enc.encode(x) : x;
+    parts.push(bytes);
+    length += bytes.length;
+  }
+  function obj(n, body) {
+    offsets[n] = length;
+    push(n + ' 0 obj\n');
+    body();
+    push('\nendobj\n');
+  }
+  var kids = images.map(function (im, i) { return (3 + i * 3) + ' 0 R'; });
+  push('%PDF-1.4\n');
+  obj(1, function () { push('<< /Type /Catalog /Pages 2 0 R >>'); });
+  obj(2, function () { push('<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + images.length + ' >>'); });
+  images.forEach(function (im, i) {
+    var n = 3 + i * 3;
+    var w = 595;
+    var h = Math.round(595 * im.height / im.width);
+    var draw = 'q ' + w + ' 0 0 ' + h + ' 0 0 cm /Im0 Do Q';
+    obj(n, function () {
+      push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + w + ' ' + h + '] /Resources << /XObject << /Im0 ' + (n + 2) + ' 0 R >> >> /Contents ' + (n + 1) + ' 0 R >>');
+    });
+    obj(n + 1, function () { push('<< /Length ' + draw.length + ' >>\nstream\n' + draw + '\nendstream'); });
+    obj(n + 2, function () {
+      push('<< /Type /XObject /Subtype /Image /Width ' + im.width + ' /Height ' + im.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>\nstream\n');
+      push(im.bytes);
+      push('\nendstream');
+    });
+  });
+  var xref = length;
+  var total = 3 + images.length * 3;
+  push('xref\n0 ' + total + '\n0000000000 65535 f \n');
+  for (var k = 1; k < total; k++) push(String(offsets[k]).padStart(10, '0') + ' 00000 n \n');
+  push('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+function mrPhotoToJpeg(file) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image();
+    img.onload = function () {
+      var scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(img.src);
+      canvas.toBlob(function (blob) {
+        blob.arrayBuffer().then(function (buf) {
+          resolve({ bytes: new Uint8Array(buf), width: canvas.width, height: canvas.height });
+        });
+      }, 'image/jpeg', 0.82);
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var root = document.querySelector('[data-rx-upload]');
+  if (!root) return;
+  var MAX = 5;
+  var input = root.querySelector('input[type="file"]');
+  var zone = root.querySelector('[data-rx-zone]');
+  var list = root.querySelector('[data-rx-pages]');
+  var count = root.querySelector('[data-rx-count]');
+  var form = document.getElementById(input.getAttribute('form'));
+  var pages = [];
+  var ready = false;
+
+  function isPdf(file) { return file.type === 'application/pdf' || /\.pdf$/i.test(file.name); }
+
+  function render() {
+    list.innerHTML = '';
+    pages.forEach(function (page, i) {
+      var li = document.createElement('li');
+      li.className = 'mr-rx-page';
+      li.innerHTML = (page.pdf
+        ? '<span class="mr-rx-page__pdf">PDF</span>'
+        : '<img src="' + page.url + '" alt="">') +
+        '<span class="mr-rx-page__label"></span>' +
+        '<div class="mr-rx-page__actions">' +
+        '<a class="mr-rx-page__btn" href="' + page.url + '" target="_blank" rel="noopener">View</a>' +
+        '<button type="button" class="mr-rx-page__btn mr-rx-page__btn--danger">Remove</button>' +
+        '</div>';
+      li.querySelector('.mr-rx-page__label').textContent = page.pdf ? page.file.name : 'Page ' + (i + 1);
+      li.querySelector('button').setAttribute('aria-label', 'Remove ' + (page.pdf ? page.file.name : 'page ' + (i + 1)));
+      li.querySelector('button').addEventListener('click', function () {
+        URL.revokeObjectURL(page.url);
+        pages.splice(i, 1);
+        render();
+      });
+      list.appendChild(li);
+    });
+    if (pages.length && !pages[0].pdf && pages.length < MAX) {
+      var more = document.createElement('li');
+      more.innerHTML = '<button type="button" class="mr-rx-page mr-rx-page--add"><span>+</span>Add page</button>';
+      more.querySelector('button').addEventListener('click', function () {
+        input.removeAttribute('capture');
+        input.click();
+      });
+      list.appendChild(more);
+    }
+    list.hidden = !pages.length;
+    zone.hidden = pages.length > 0;
+    count.textContent = !pages.length ? 'No pages yet'
+      : pages[0].pdf ? '1 PDF attached'
+      : pages.length + (pages.length === 1 ? ' page attached' : ' pages attached');
+  }
+
+  function add(files) {
+    Array.prototype.forEach.call(files, function (file) {
+      var error = mrFileError(input, file);
+      var hasPdf = pages.length && pages[0].pdf;
+      if (!error && isPdf(file) && (pages.length || files.length > 1)) error = 'Upload a PDF on its own, or use photos instead.';
+      if (!error && hasPdf) error = 'Remove the PDF first to add photos.';
+      if (!error && pages.length >= MAX) error = 'You can add up to ' + MAX + ' photos.';
+      if (error) {
+        mrError('File not added', error);
+        return;
+      }
+      pages.push({ file: file, url: URL.createObjectURL(file), pdf: isPdf(file) });
+    });
+    render();
+  }
+
+  root.querySelectorAll('[data-rx-add]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if ('capture' in btn.dataset) input.setAttribute('capture', 'environment');
+      else input.removeAttribute('capture');
+      input.click();
+    });
+  });
+  input.addEventListener('change', function () {
+    if (ready) return;
+    add(input.files);
+    input.value = '';
+  });
+  zone.addEventListener('dragover', function (e) {
+    e.preventDefault();
+    zone.classList.add('is-over');
+  });
+  zone.addEventListener('dragleave', function () { zone.classList.remove('is-over'); });
+  zone.addEventListener('drop', function (e) {
+    e.preventDefault();
+    zone.classList.remove('is-over');
+    add(e.dataTransfer.files);
+  });
+
+  form.addEventListener('submit', function (e) {
+    if (ready) return;
+    e.preventDefault();
+    if (!pages.length) {
+      mrError('No prescription attached', 'Add a photo or a PDF of the prescription first.');
+      return;
+    }
+    var dt = new DataTransfer();
+    var done = function (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        mrError('File too large', 'The combined file is over 5 MB. Remove a page or retake the photos closer.');
+        return;
+      }
+      dt.items.add(file);
+      ready = true;
+      input.files = dt.files;
+      form.requestSubmit(e.submitter);
+    };
+    if (pages.length === 1) {
+      done(pages[0].file);
+      return;
+    }
+    Promise.all(pages.map(function (p) { return mrPhotoToJpeg(p.file); })).then(function (images) {
+      done(new File([mrJpegPdf(images)], 'prescription.pdf', { type: 'application/pdf' }));
+    }).catch(function () {
+      mrError('Photos could not be combined', 'One of the photos could not be read. Remove it and try again.');
+    });
+  });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-queue-toolbar]').forEach(function (bar) {
+    var list = document.getElementById(bar.dataset.queueToolbar);
+    var none = list.parentElement.querySelector('[data-queue-none]');
+    var search = bar.querySelector('[data-queue-search]');
+    var status = '';
+
+    function apply() {
+      var term = search.value.trim().toLowerCase();
+      var shown = 0;
+      list.querySelectorAll('[data-status]').forEach(function (row) {
+        var ok = (!status || row.dataset.status === status) && row.dataset.search.indexOf(term) !== -1;
+        row.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (none) none.hidden = shown > 0;
+    }
+
+    search.addEventListener('input', apply);
+    bar.querySelectorAll('[data-queue-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        status = btn.dataset.queueFilter;
+        bar.querySelectorAll('[data-queue-filter]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        apply();
+      });
+    });
+    var initial = bar.querySelector('[data-queue-filter].is-active');
+    if (initial) initial.click();
+  });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  var viewer = document.querySelector('[data-rx-viewer]');
+  if (!viewer) return;
+  var img = viewer.querySelector('img');
+  var zoom = document.querySelector('[data-rx-zoom]');
+  var angle = 0;
+
+  function setZoom(on) {
+    viewer.classList.toggle('is-zoomed', on);
+    if (zoom) zoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  if (img) img.addEventListener('click', function () { setZoom(!viewer.classList.contains('is-zoomed')); });
+  if (zoom) zoom.addEventListener('click', function () { setZoom(!viewer.classList.contains('is-zoomed')); });
+  var rotate = document.querySelector('[data-rx-rotate]');
+  if (rotate) rotate.addEventListener('click', function () {
+    angle = (angle + 90) % 360;
+    img.style.transform = angle ? 'rotate(' + angle + 'deg)' : '';
+  });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-quote-form]').forEach(function (form) {
+    var items = form.querySelector('[name="quoted_items"]');
+    var total = form.querySelector('[name="quoted_total"]');
+    var edited = total.value !== '';
+    total.addEventListener('input', function () { edited = total.value !== ''; });
+    items.addEventListener('input', function () {
+      if (edited) return;
+      var sum = 0;
+      items.value.split('\n').forEach(function (line) {
+        var prices = line.match(/\d[\d,]*(?:\.\d+)?/g);
+        if (prices && /LKR|Rs/i.test(line)) sum += parseFloat(prices[prices.length - 1].replace(/,/g, ''));
+      });
+      total.value = sum ? sum.toFixed(2) : '';
+    });
+  });
+});
+
+document.addEventListener('scroll', function (e) {
+  if (e.target === document || !e.target.closest) return;
+  document.querySelectorAll('.mr-row-menu:not([hidden])').forEach(function (menu) { menu.hidden = true; });
+}, true);
+
+function mrIcon(name) {
+  return '<svg class="mr-i" aria-hidden="true"><use href="presentation/assets/images/icons.svg#' + name + '"/></svg>';
+}
+
+// Temporary hero-shape preview switcher on the landing page.
+document.addEventListener('DOMContentLoaded', function () {
+  var shape = document.querySelector('.mr-shape');
+  var buttons = document.querySelectorAll('[data-shape-pick]');
+  if (!shape || !buttons.length) return;
+  function pick(name) {
+    shape.dataset.shape = name;
+    buttons.forEach(function (b) { b.classList.toggle('is-active', b.dataset.shapePick === name); });
+    try { localStorage.setItem('mr-hero-shape', name); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.shapePick); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('mr-hero-shape'); } catch (e) {}
+  if (saved) pick(saved);
+});
+
+function mrDownload(name, href) {
+  var a = document.createElement('a');
+  a.href = href;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function mrCsvCell(text) {
+  text = String(text).replace(/\s+/g, ' ').trim();
+  return /[",]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+}
+
+document.addEventListener('click', function (e) {
+  var png = e.target.closest('[data-export-png]');
+  if (png) {
+    var src = document.getElementById(png.dataset.exportPng);
+    var out = document.createElement('canvas');
+    out.width = src.width;
+    out.height = src.height;
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = getComputedStyle(document.body).backgroundColor || '#fff';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(src, 0, 0);
+    mrDownload(png.dataset.exportName || 'chart.png', out.toDataURL('image/png'));
+    return;
+  }
+  var csv = e.target.closest('[data-export-csv]');
+  if (!csv) return;
+  var table = document.getElementById(csv.dataset.exportCsv);
+  var rows = Array.prototype.filter.call(table.querySelectorAll('tr'), function (tr) { return !tr.hidden; });
+  var text = rows.map(function (tr) {
+    return Array.prototype.filter.call(tr.children, function (cell) { return !cell.hasAttribute('data-no-export'); })
+      .map(function (cell) {
+        var copy = cell.cloneNode(true);
+        copy.querySelectorAll('[data-no-export]').forEach(function (el) { el.remove(); });
+        return mrCsvCell(copy.textContent);
+      }).join(',');
+  }).join('\r\n');
+  mrDownload(csv.dataset.exportName || 'export.csv', URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' })));
 });

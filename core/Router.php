@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/Auth.php';
+require_once __DIR__ . '/../presentation/views/partials/icon.php';
 foreach (glob(__DIR__ . '/../business/*/*.php') as $file) {
   require_once $file;
 }
@@ -7,6 +8,7 @@ foreach (glob(__DIR__ . '/../business/*/*.php') as $file) {
 const MR_ROUTES = [
   'index'                => [null, 'landing'],
   'how-it-works'         => [null, 'how-it-works'],
+  'for-pharmacies'       => [null, 'for-pharmacies'],
   'policies'             => [null, 'policies'],
 
   'sign-in'              => [null, 'sign-in', 'mr_page_sign_in'],
