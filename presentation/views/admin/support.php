@@ -2,12 +2,8 @@
 $title = 'Support Inbox — MedReach';
 $active = 'support';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
-        <h1>Support Inbox</h1>
+        <h1>Support inbox</h1>
 
         <div class="mr-dash-header__actions">
           <div class="mr-dash-stats">
@@ -23,6 +19,9 @@ $active = 'support';
         </div>
       </header>
 
+      <div class="mr-dash-content">
+        <div class="mr-dash-col">
+
       <section class="mr-card mr-dash-card">
         <div class="mr-dash-card__head">
           <h2>Tickets</h2>
@@ -31,7 +30,7 @@ $active = 'support';
         <div class="mr-roster-toolbar">
           <div class="mr-roster-toolbar__chips">
             <label class="mr-roster-filter">
-              <img src="presentation/assets/images/icons/filled/454655/filter.png" alt="">
+              <?= mr_icon('filter') ?>
               <select data-row-filter="mr-ticket-table" aria-label="Filter by status">
                 <option value="">Filtered: All</option>
                 <option value="open">Filtered: Open</option>
@@ -42,7 +41,7 @@ $active = 'support';
           </div>
 
           <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-modal-open="mr-ticket-form-modal">
-            <img src="presentation/assets/images/icons/filled/ffffff/plus.png" alt="">
+            <?= mr_icon('plus') ?>
             Log a call
           </button>
         </div>
@@ -61,7 +60,7 @@ $active = 'support';
             </thead>
             <tbody>
               <tr data-filter-value="open">
-                <td><span class="mr-eyebrow mr-eyebrow--mono">T-1043</span></td>
+                <td><span class="mr-eyebrow">T-1043</span></td>
                 <td>
                   <strong>Nimal Perera</strong>
                   <span class="mr-eyebrow">Patient</span>
@@ -71,7 +70,7 @@ $active = 'support';
                 <td>12 min ago</td>
                 <td class="mr-pay-table__amount">
                   <button type="button" class="mr-table-menu-btn" aria-label="Actions for T-1043">
-                    <img src="presentation/assets/images/icons/filled/454655/more.png" alt="">
+                    <?= mr_icon('more') ?>
                   </button>
                   <div class="mr-row-menu" hidden>
                     <button type="button" data-modal-open="mr-ticket-view-modal" data-subject="T-1043 · Nimal Perera">View &amp; reply</button>
@@ -81,7 +80,7 @@ $active = 'support';
                 </td>
               </tr>
               <tr data-filter-value="open">
-                <td><span class="mr-eyebrow mr-eyebrow--mono">T-1042</span></td>
+                <td><span class="mr-eyebrow">T-1042</span></td>
                 <td>
                   <strong>CityHealth Pharmacy</strong>
                   <span class="mr-eyebrow">Pharmacist</span>
@@ -91,7 +90,7 @@ $active = 'support';
                 <td>1 hr ago</td>
                 <td class="mr-pay-table__amount">
                   <button type="button" class="mr-table-menu-btn" aria-label="Actions for T-1042">
-                    <img src="presentation/assets/images/icons/filled/454655/more.png" alt="">
+                    <?= mr_icon('more') ?>
                   </button>
                   <div class="mr-row-menu" hidden>
                     <button type="button" data-modal-open="mr-ticket-view-modal" data-subject="T-1042 · CityHealth Pharmacy">View &amp; reply</button>
@@ -101,7 +100,7 @@ $active = 'support';
                 </td>
               </tr>
               <tr data-filter-value="open">
-                <td><span class="mr-eyebrow mr-eyebrow--mono">T-1040</span></td>
+                <td><span class="mr-eyebrow">T-1040</span></td>
                 <td>
                   <strong>Kasun Priyankara</strong>
                   <span class="mr-eyebrow">Delivery</span>
@@ -111,7 +110,7 @@ $active = 'support';
                 <td>Yesterday</td>
                 <td class="mr-pay-table__amount">
                   <button type="button" class="mr-table-menu-btn" aria-label="Actions for T-1040">
-                    <img src="presentation/assets/images/icons/filled/454655/more.png" alt="">
+                    <?= mr_icon('more') ?>
                   </button>
                   <div class="mr-row-menu" hidden>
                     <button type="button" data-modal-open="mr-ticket-view-modal" data-subject="T-1040 · Kasun Priyankara">View &amp; reply</button>
@@ -121,7 +120,7 @@ $active = 'support';
                 </td>
               </tr>
               <tr data-filter-value="resolved">
-                <td><span class="mr-eyebrow mr-eyebrow--mono">T-1037</span></td>
+                <td><span class="mr-eyebrow">T-1037</span></td>
                 <td>
                   <strong>Sunethra Fernando</strong>
                   <span class="mr-eyebrow">Patient</span>
@@ -131,7 +130,7 @@ $active = 'support';
                 <td>Sep 23, 2026</td>
                 <td class="mr-pay-table__amount">
                   <button type="button" class="mr-table-menu-btn" aria-label="Actions for T-1037">
-                    <img src="presentation/assets/images/icons/filled/454655/more.png" alt="">
+                    <?= mr_icon('more') ?>
                   </button>
                   <div class="mr-row-menu" hidden>
                     <button type="button" data-modal-open="mr-ticket-view-modal" data-subject="T-1037 · Sunethra Fernando">View &amp; reply</button>
@@ -144,8 +143,49 @@ $active = 'support';
           </table>
         </div>
       </section>
-    </main>
-  </div>
+
+        </div>
+
+        <div class="mr-dash-col">
+
+          <section class="mr-card mr-med-stats">
+            <h2>This week by topic</h2>
+            <?php foreach ([['Orders and deliveries', 7, 47], ['Payments', 4, 27], ['Account and sign-in', 3, 20], ['Other', 1, 6]] as [$mr_topic, $mr_n, $mr_pct]): ?>
+            <div class="mr-med-stats__row">
+              <div class="mr-med-stats__label">
+                <span><?= $mr_topic ?></span>
+                <strong><?= $mr_n ?></strong>
+              </div>
+              <div class="mr-med-stats__bar"><div class="mr-med-stats__fill" style="width: <?= $mr_pct ?>%;"></div></div>
+            </div>
+            <?php endforeach; ?>
+          </section>
+
+          <section class="mr-card mr-dash-card">
+            <div class="mr-dash-card__head">
+              <h2>Response times</h2>
+              <span class="mr-eyebrow">Last 7 days</span>
+            </div>
+            <dl class="mr-modal__list">
+              <div><dt>First reply, median</dt><dd>2 h 14 min</dd></div>
+              <div><dt>Resolved within a day</dt><dd>83%</dd></div>
+              <div><dt>Oldest open ticket</dt><dd>1 day</dd></div>
+            </dl>
+          </section>
+
+          <section class="mr-card mr-dash-card">
+            <h2>Before you reply</h2>
+            <ul class="mr-auth-features">
+              <li><?= mr_icon('checkmark') ?> Quote the order or ticket number in the first line</li>
+              <li><?= mr_icon('checkmark') ?> Never ask for a card number or password</li>
+              <li><?= mr_icon('checkmark') ?> Say what happens next and when</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    
+  
 
   <div class="mr-modal" id="mr-ticket-form-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
@@ -153,7 +193,7 @@ $active = 'support';
       <div class="mr-modal__head">
         <h2>Log a support call</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
@@ -168,7 +208,7 @@ $active = 'support';
           <span>Topic</span>
           <div class="mr-field__input">
             <select required>
-              <option value="" disabled selected>Select...</option>
+              <option value="" disabled selected>Select…</option>
               <option>An order or delivery</option>
               <option>Payments</option>
               <option>My account</option>
@@ -178,7 +218,7 @@ $active = 'support';
         </label>
         <label class="mr-field">
           <span>What they said</span>
-          <textarea rows="3" placeholder="Include the order ID if it's about an order..." required></textarea>
+          <textarea rows="3" placeholder="Include the order ID if it's about an order…" required></textarea>
         </label>
 
         <div class="mr-modal__actions">
@@ -195,7 +235,7 @@ $active = 'support';
       <div class="mr-modal__head">
         <h2><span data-subject-slot="Ticket"></span></h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
@@ -204,7 +244,7 @@ $active = 'support';
       <form class="mr-auth-form mr-modal__form" data-toast="Reply emailed — ticket updated.">
         <label class="mr-field">
           <span>Reply</span>
-          <textarea rows="3" placeholder="Sent to the user by email..." required></textarea>
+          <textarea rows="3" placeholder="Sent to the user by email…" required></textarea>
         </label>
         <label class="mr-field">
           <span>Status</span>
@@ -230,7 +270,7 @@ $active = 'support';
       <div class="mr-modal__head">
         <h2>Delete <span data-subject-slot="ticket"></span>?</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 

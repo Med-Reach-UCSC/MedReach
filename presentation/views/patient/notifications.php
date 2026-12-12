@@ -1,18 +1,14 @@
 <?php
 $title = 'Notifications — MedReach';
-$bodyClass = 'mr-page-notifications';
+$bodyClass = 'mr-page mr-page-notifications';
 $active = 'notifications';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <h1>Notifications</h1>
 
         <div class="mr-dash-header__actions">
           <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" id="mr-notif-mark-all">
-            <img src="presentation/assets/images/icons/filled/2d3fd7/checkmark.png" alt="">
+            <?= mr_icon('checkmark') ?>
             Mark all as read
           </button>
         </div>
@@ -21,14 +17,14 @@ $active = 'notifications';
       <div class="mr-dash-content">
         <div class="mr-dash-col">
 
-          <section class="mr-card mr-notif-list">
+          <section class="mr-card mr-notif-list mr-scroll">
             <div class="mr-notif-list__section">
               <span class="mr-eyebrow">Today</span>
             </div>
 
             <a class="mr-notif-item is-unread" data-status="success" data-read="false" href="track-order-status.php">
               <span class="mr-icon-badge mr-icon-badge--success">
-                <img src="presentation/assets/images/icons/filled/1f9d6b/checkmark.png" alt="">
+                <?= mr_icon('checkmark') ?>
               </span>
               <span class="mr-notif-item__info">
                 <span class="mr-notif-item__title">City Health Pharmacy accepted your order #ORD-8924</span>
@@ -39,7 +35,7 @@ $active = 'notifications';
 
             <a class="mr-notif-item is-unread" data-status="info" data-read="false" href="track-order-status.php">
               <span class="mr-icon-badge mr-icon-badge--info">
-                <img src="presentation/assets/images/icons/filled/2d3fd7/delivery.png" alt="">
+                <?= mr_icon('delivery') ?>
               </span>
               <span class="mr-notif-item__info">
                 <span class="mr-notif-item__title">Courier assigned. Order #ORD-8924 is out for delivery.</span>
@@ -50,7 +46,7 @@ $active = 'notifications';
 
             <a class="mr-notif-item" data-status="accent" data-read="true" href="pharmacy-responses.php">
               <span class="mr-icon-badge mr-icon-badge--accent">
-                <img src="presentation/assets/images/icons/filled/dd8e1c/pill.png" alt="">
+                <?= mr_icon('pill') ?>
               </span>
               <span class="mr-notif-item__info">
                 <span class="mr-notif-item__title">Substitution suggested for Order #ORD-8920 (Aspirin 81mg)</span>
@@ -64,7 +60,7 @@ $active = 'notifications';
 
             <a class="mr-notif-item" data-status="success" data-read="true" href="order-history.php">
               <span class="mr-icon-badge mr-icon-badge--success">
-                <img src="presentation/assets/images/icons/filled/1f9d6b/box.png" alt="">
+                <?= mr_icon('box') ?>
               </span>
               <span class="mr-notif-item__info">
                 <span class="mr-notif-item__title">Order #ORD-8890 delivered — rate CityHealth Pharmacy</span>
@@ -74,7 +70,7 @@ $active = 'notifications';
 
             <a class="mr-notif-item" data-status="danger" data-read="true" href="track-order-status.php">
               <span class="mr-icon-badge mr-icon-badge--danger">
-                <img src="presentation/assets/images/icons/filled/d6534a/redo.png" alt="">
+                <?= mr_icon('redo') ?>
               </span>
               <span class="mr-notif-item__info">
                 <span class="mr-notif-item__title">Order #ORD-8915 declined by Sunrise Pharmacy — forwarded to MediCare Plus</span>
@@ -84,7 +80,7 @@ $active = 'notifications';
 
             <a class="mr-notif-item" data-status="muted" data-read="true" href="order-history.php">
               <span class="mr-icon-badge mr-icon-badge--muted">
-                <img src="presentation/assets/images/icons/filled/454655/document.png" alt="">
+                <?= mr_icon('document') ?>
               </span>
               <span class="mr-notif-item__info">
                 <span class="mr-notif-item__title">Your monthly order summary is ready to view.</span>
@@ -99,13 +95,13 @@ $active = 'notifications';
 
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2>Notification Preferences</h2>
+              <h2>Notification preferences</h2>
             </div>
 
             <div class="mr-pharmacy-row">
-              <strong>Order Updates</strong>
+              <strong>Order updates</strong>
               <label class="mr-switch">
-                <input type="checkbox" aria-label="Order Updates" checked>
+                <input type="checkbox" aria-label="Order updates" checked>
                 <span class="mr-switch__track"></span>
               </label>
             </div>
@@ -117,23 +113,21 @@ $active = 'notifications';
               </label>
             </div>
             <div class="mr-pharmacy-row">
-              <strong>System Alerts</strong>
+              <strong>System alerts</strong>
               <label class="mr-switch">
-                <input type="checkbox" aria-label="System Alerts">
+                <input type="checkbox" aria-label="System alerts">
                 <span class="mr-switch__track"></span>
               </label>
             </div>
           </section>
 
           <section class="mr-card mr-upload-card">
-            <span class="mr-icon-badge mr-icon-badge--white mr-icon-badge--lg">
-              <img src="presentation/assets/images/icons/filled/757687/appointment-reminders.png" alt="">
-            </span>
+            <img class="mr-upload-card__art" src="presentation/assets/images/scenes/medicine-bag.webp" width="320" height="320" alt="">
             <h2>No new alerts</h2>
             <p>You're all caught up for now.</p>
           </section>
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  

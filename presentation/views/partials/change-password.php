@@ -1,18 +1,12 @@
-<section class="mr-card mr-dash-card">
-  <div class="mr-dash-card__head">
-    <h2>Change Password</h2>
-  </div>
-
-  <form class="mr-auth-form" data-toast="Password updated.">
-    <?php foreach (['Current Password' => 'Enter current password', 'New Password' => 'Enter new password', 'Confirm New Password' => 'Re-enter new password'] as $mr_label => $mr_hint): ?>
+<section class="mr-card">
+  <div class="mr-card__head"><h2>Change password</h2></div>
+  <form class="mr-form mr-auth-form" data-toast="Password updated.">
+    <?php foreach (['Current password' => 'current-password', 'New password' => 'new-password', 'Confirm new password' => 'new-password'] as $mr_label => $mr_auto): ?>
     <label class="mr-field">
-      <span><?= $mr_label ?></span>
-      <div class="mr-field__input">
-        <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/lock--v1.png" alt="">
-        <input type="password" placeholder="<?= $mr_hint ?>" required>
-      </div>
+      <span class="mr-field__label"><?= $mr_label ?></span>
+      <span class="mr-field__input"><input type="password" autocomplete="<?= $mr_auto ?>" required></span>
     </label>
     <?php endforeach; ?>
-    <button type="submit" class="mr-btn mr-btn--primary mr-btn--sm">Update Password</button>
+    <div><button type="submit" class="mr-btn mr-btn--primary">Update password</button></div>
   </form>
 </section>

@@ -1,32 +1,32 @@
 <?php
-$title = 'Order RX-1042 — MedReach';
-$bodyClass = 'mr-page-track';
+$title = 'Order #ORD-8924 — MedReach';
+$bodyClass = 'mr-page mr-page-track';
 $active = 'orders';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
           <div class="mr-track-title">
-            <h1>Order RX-1042</h1>
+            <h1>Order #ORD-8924</h1>
             <span class="mr-badge mr-badge--primary mr-badge--case-normal">
-              <img src="presentation/assets/images/icons/filled/ffffff/delivery.png" alt="">
-              Out for Delivery
+              <?= mr_icon('delivery') ?>
+              Out for delivery
             </span>
           </div>
           <div class="mr-order__tags">
             <span class="mr-badge mr-badge--pill mr-badge--case-normal">
-              <img src="presentation/assets/images/icons/filled/454655/shop.png" alt="">
-              City Care Pharmacy
+              <?= mr_icon('shop') ?>
+              CityHealth Pharmacy
             </span>
             <span class="mr-badge mr-badge--pill mr-badge--case-normal">
-              <img src="presentation/assets/images/icons/filled/454655/pill.png" alt="">
+              <?= mr_icon('pill') ?>
               6 items
             </span>
+            <a class="mr-badge mr-badge--pill mr-badge--case-normal mr-badge--link" href="order-history.php" title="The prescription this order was placed from">
+              <?= mr_icon('document') ?>
+              Prescription RX-1042
+            </a>
             <span class="mr-badge mr-badge--pill mr-badge--case-normal">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/cash.png" alt="">
+              <?= mr_icon('cash') ?>
               Cash on delivery
             </span>
           </div>
@@ -34,11 +34,11 @@ $active = 'orders';
 
         <div class="mr-dash-header__actions">
           <button type="button" class="mr-btn mr-btn--light mr-btn--sm" data-modal-open="mr-invoice-modal">
-            <img src="presentation/assets/images/icons/filled/2d3fd7/document.png" alt="">
-            View Invoice
+            <?= mr_icon('document') ?>
+            View invoice
           </button>
           <a class="mr-notif-btn mr-notif-btn--header" href="notifications.php" aria-label="Notifications">
-            <img src="presentation/assets/images/icons/filled/1a1b24/appointment-reminders.png" alt="">
+            <?= mr_icon('appointment-reminders') ?>
             <span class="mr-notif-btn__dot" aria-hidden="true"></span>
           </a>
         </div>
@@ -49,37 +49,37 @@ $active = 'orders';
 
           <section class="mr-card mr-tracking-card">
             <div class="mr-tracking-card__head">
-              <h3>Delivery Status</h3>
+              <h2>Delivery status</h2>
             </div>
 
             <ol class="mr-timeline">
               <li class="mr-timeline__step">
-                <strong>Prescription Uploaded</strong>
-                <small>Verified by automated system.</small>
+                <strong>Prescription uploaded</strong>
+                <small>Received and checked for a clear image.</small>
                 <span class="mr-timeline__time">09:41 AM</span>
               </li>
               <li class="mr-timeline__step">
-                <strong>Pharmacy Accepted</strong>
-                <small>City Care Pharmacy is reviewing your order.</small>
+                <strong>Pharmacy accepted</strong>
+                <small>CityHealth Pharmacy is reviewing your order.</small>
                 <span class="mr-timeline__time">09:45 AM</span>
               </li>
               <li class="mr-timeline__step">
-                <strong>Order Confirmed</strong>
+                <strong>Order confirmed</strong>
                 <small>Pharmacy confirmed items and price.</small>
                 <span class="mr-timeline__time">09:50 AM</span>
               </li>
               <li class="mr-timeline__step">
-                <strong>Preparing Medicines</strong>
+                <strong>Preparing medicines</strong>
                 <small>Pharmacist is packing your order.</small>
                 <span class="mr-timeline__time">10:05 AM</span>
               </li>
               <li class="mr-timeline__step">
-                <strong>Ready for Pickup</strong>
+                <strong>Ready for pickup</strong>
                 <small>Waiting for courier assignment.</small>
                 <span class="mr-timeline__time">10:15 AM</span>
               </li>
               <li class="mr-timeline__step mr-timeline__step--active">
-                <strong>Out for Delivery</strong>
+                <strong>Out for delivery</strong>
                 <small>Courier has picked up your order and is on the way to your location.</small>
                 <span class="mr-timeline__time">10:32 AM</span>
               </li>
@@ -100,10 +100,10 @@ $active = 'orders';
               <div class="mr-courier-card__profile">
                 <span class="mr-avatar mr-courier-card__avatar">K</span>
                 <div>
-                  <span class="mr-courier-card__label">Your Courier</span>
+                  <span class="mr-courier-card__label">Your courier</span>
                   <strong class="mr-courier-card__name">Kasun P.</strong>
                   <span class="mr-courier-card__rating">
-                    <img src="presentation/assets/images/icons/filled/dd8e1c/star.png" alt="">
+                    <?= mr_icon('star') ?>
                     4.9 (120+ deliveries)
                   </span>
                 </div>
@@ -116,11 +116,11 @@ $active = 'orders';
 
             <div class="mr-courier-card__actions">
               <a href="tel:+94771234567" class="mr-btn mr-btn--light">
-                <img src="presentation/assets/images/icons/filled/2d3fd7/phone.png" alt="">
+                <?= mr_icon('phone') ?>
                 Call
               </a>
-              <button type="button" class="mr-btn mr-btn--dark" data-modal-open="mr-courier-message-modal">
-                <img src="presentation/assets/images/icons/filled/ffffff/speech-bubble.png" alt="">
+              <button type="button" class="mr-btn mr-btn--primary" data-modal-open="mr-courier-message-modal">
+                <?= mr_icon('speech-bubble') ?>
                 Message
               </button>
             </div>
@@ -129,10 +129,10 @@ $active = 'orders';
           <section class="mr-card mr-dash-card mr-order-details-card">
             <div class="mr-dash-card__head">
               <h2>
-                <img class="mr-heading-icon" src="presentation/assets/images/icons/filled/757687/list.png" alt="">
-                Order Details
+                <?= mr_icon('list', 'mr-heading-icon') ?>
+                Order details
               </h2>
-              <span class="mr-eyebrow mr-eyebrow--mono">6 items</span>
+              <span class="mr-eyebrow">6 items</span>
             </div>
 
             <div class="mr-order-lines">
@@ -175,12 +175,12 @@ $active = 'orders';
                   <strong>LKR 3,750.00</strong>
                 </div>
                 <div class="mr-order-lines__row">
-                  <span>Delivery Fee</span>
+                  <span>Delivery fee</span>
                   <i class="mr-order-lines__rule"></i>
                   <strong>LKR 300.00</strong>
                 </div>
                 <div class="mr-order-lines__row mr-order-lines__row--total">
-                  <span>Total (Cash)</span>
+                  <span>Total (cash)</span>
                   <i class="mr-order-lines__rule"></i>
                   <strong>LKR 4,050.00</strong>
                 </div>
@@ -190,7 +190,7 @@ $active = 'orders';
 
           <section class="mr-card mr-help-card">
             <span class="mr-icon-badge mr-icon-badge--info">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/help.png" alt="">
+              <?= mr_icon('help') ?>
             </span>
             <div>
               <strong>Need assistance?</strong>
@@ -201,21 +201,21 @@ $active = 'orders';
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <div class="mr-modal" id="mr-invoice-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
     <div class="mr-modal__card mr-card">
       <div class="mr-modal__head">
-        <h2>Invoice — RX-1042</h2>
+        <h2>Invoice — #ORD-8924</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
       <dl class="mr-modal__list">
-        <div><dt>Pharmacy</dt><dd>City Care Pharmacy</dd></div>
+        <div><dt>Pharmacy</dt><dd>CityHealth Pharmacy</dd></div>
         <div><dt>Items</dt><dd>6</dd></div>
         <div><dt>Subtotal</dt><dd>LKR 3,750.00</dd></div>
         <div><dt>Delivery fee</dt><dd>LKR 300.00</dd></div>
@@ -236,7 +236,7 @@ $active = 'orders';
       <div class="mr-modal__head">
         <h2>Message Kasun P.</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 

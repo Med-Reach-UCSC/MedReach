@@ -1,178 +1,90 @@
 <?php
-$title = 'How It Works — MedReach';
+$title = 'How it works — MedReach';
+$site = true;
+$mr_img = 'presentation/assets/images/scenes/';
 ?>
-  <?php require __DIR__ . '/partials/nav.php'; ?>
-
-  <div class="mr-page">
-    <main>
-
-      <section class="mr-hero mr-section mr-section--center">
-        <h1 class="mr-page-title">From prescription to doorstep</h1>
-        <p class="mr-section__lede">Seamlessly connect with local pharmacies to fulfill your medical needs with speed and transparency.</p>
-      </section>
-
-      <section class="mr-features mr-features--3col">
-        <article class="mr-feature">
-          <div class="mr-feature__head">
-            <span class="mr-feature-icon mr-feature-icon--primary">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/clock.png" alt="">
-            </span>
-            <h3>Never wait in line</h3>
-          </div>
-          <p>Order from home, pharmacy comes to you.</p>
-        </article>
-        <article class="mr-feature">
-          <div class="mr-feature__head">
-            <span class="mr-feature-icon mr-feature-icon--accent">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/price-tag.png" alt="">
-            </span>
-            <h3>Nearest pharmacy first</h3>
-          </div>
-          <p>Your order routes to the nearest registered pharmacy, with fallback to the next closest if declined.</p>
-        </article>
-        <article class="mr-feature">
-          <div class="mr-feature__head">
-            <span class="mr-feature-icon">
-              <img src="presentation/assets/images/icons/filled/1f9d6b/visible.png" alt="">
-            </span>
-            <h3>Full transparency</h3>
-          </div>
-          <p>See exactly which pharmacy accepted, what it costs, and which stage your order has reached.</p>
-        </article>
-      </section>
-
-      <section id="platform" class="mr-section">
-        <h2>The four steps</h2>
-        <p class="mr-section__lede">From upload to delivery, here's what happens behind the scenes.</p>
-        <div class="mr-roles">
-          <article class="mr-feature">
-            <span class="mr-feature-icon mr-feature-icon--primary">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/upload.png" alt="">
-            </span>
-            <h3>Upload prescription</h3>
-            <span class="mr-badge mr-badge--info">Instant Scan</span>
-          </article>
-          <article class="mr-feature">
-            <span class="mr-feature-icon mr-feature-icon--accent">
-              <img src="presentation/assets/images/icons/filled/dd8e1c/pharmacy-shop.png" alt="">
-            </span>
-            <h3>Nearby pharmacies respond</h3>
-            <span class="mr-badge mr-badge--pill">3-5m response</span>
-          </article>
-          <article class="mr-feature">
-            <span class="mr-feature-icon mr-feature-icon--primary">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/goal.png" alt="">
-            </span>
-            <h3>Confirm and choose pickup or delivery</h3>
-            <span class="mr-badge mr-badge--info">Cash on delivery</span>
-          </article>
-          <article class="mr-feature">
-            <span class="mr-feature-icon">
-              <img src="presentation/assets/images/icons/filled/1f9d6b/checklist.png" alt="">
-            </span>
-            <h3>Track until delivered</h3>
-            <span class="mr-badge mr-badge--success">Status updates</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="mr-section">
-        <h2>See it in action</h2>
-        <p class="mr-section__lede">A quick look at how a request moves from your upload to your door.</p>
-        <div class="mr-card mr-network">
-          <div>
-            <h3>Prescription matched to nearby pharmacies</h3>
-            <p>Amoxicillin 500mg — routed to the two closest registered pharmacies.</p>
-            <ul class="mr-pharmacy-list">
-              <li>
-                <div>
-                  <strong>City Health Pharmacy</strong>
-                  <small>1.2 km away</small>
-                </div>
-                <span class="mr-badge mr-badge--success">Active</span>
-              </li>
-              <li>
-                <div>
-                  <strong>CarePlus Meds</strong>
-                  <small>2.8 km away</small>
-                </div>
-                <span class="mr-badge mr-badge--success">Active</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mr-timer-card">
-            <h3>Auto-Forwarding</h3>
-            <p>Searching network...</p>
-            <div class="mr-timer-ring">
-              <span>05:00</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="mr-card mr-suggestion-demo">
-          <span class="mr-feature-icon mr-feature-icon--primary">
-            <img src="presentation/assets/images/icons/filled/2d3fd7/pill.png" alt="">
-          </span>
-          <p><strong>Pharmacist Suggestion:</strong> Substitute with generic? Same formula, 15% cheaper.</p>
-          <div class="mr-request-card__actions">
-            <button type="button" class="mr-btn mr-btn--muted mr-btn--sm" data-toast="Demo: you keep the original medicine.">Reject</button>
-            <button type="button" class="mr-btn mr-btn--dark mr-btn--sm" data-toast="Demo: substitute approved — the pharmacy is notified.">Approve</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="mr-card mr-stats">
-        <div class="mr-stat"><strong>240+</strong><span>Pharmacies</span></div>
-        <div class="mr-stat"><strong>Under 5m</strong><span>Avg Response</span></div>
-        <div class="mr-stat"><strong>500k+</strong><span>Orders Delivered</span></div>
-        <div class="mr-stat"><strong>40+</strong><span>Cities</span></div>
-      </section>
-
-      <section class="mr-section mr-section--center">
-        <h2>Common questions</h2>
-        <p class="mr-section__lede">What people ask before their first order.</p>
-        <div class="mr-card mr-faq">
-          <details>
-            <summary>What if no nearby pharmacy has my medicine?</summary>
-            <p>Each item is forwarded to the next-closest registered pharmacy. If none can fill it, we notify you so you can ask your doctor about an alternative.</p>
-          </details>
-          <details>
-            <summary>Can I choose cash on delivery or pickup instead?</summary>
-            <p>Yes — you can toggle between delivery and self-pickup at checkout. Pay by card or cash on delivery.</p>
-          </details>
-          <details>
-            <summary>How does the auto-forwarding timer work?</summary>
-            <p>Each pharmacy has a limited window to accept your order. If they don't respond, it moves to the next-closest pharmacy automatically.</p>
-          </details>
-          <details>
-            <summary>Can a guardian order for a family member?</summary>
-            <p>Absolutely. You can upload prescriptions for dependents and manage their delivery tracking from your own account.</p>
-          </details>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <div class="mr-cta">
-    <div class="mr-cta__text">
-      <h2>Ready to get started?</h2>
-      <p>Join the intelligent healthcare logistics network today.</p>
+<section class="mr-hero mr-pattern">
+  <div class="mr-container mr-split">
+    <div class="mr-stack mr-stack--lg">
+      <h1 class="mr-display mr-h-xl">From a paper slip to your door</h1>
+      <p class="mr-lead">You send the prescription once. MedReach asks nearby pharmacies for you, shows you each price, and keeps you posted until the order arrives.</p>
+      <div class="mr-hero__actions">
+        <a class="mr-btn mr-btn--brand" href="sign-up.php">Create an account</a>
+        <a class="mr-btn" href="policies.php#faq">Read the questions</a>
+      </div>
     </div>
-    <a class="mr-btn mr-btn--light" href="sign-up.php">Join Network</a>
+    <div class="mr-photo mr-photo--wide"><img src="<?= $mr_img ?>prescription-hands.webp" alt="Illustrated hands placing a prescription slip next to a phone" width="1600" height="1200" fetchpriority="high"></div>
   </div>
+</section>
 
-  <footer id="site-footer" class="mr-footer">
-    <div class="mr-footer__brand">
-      <strong>MedReach</strong>
-      <span class="mr-eyebrow">Pickup. Deliver. Care.</span>
+<section class="mr-section mr-section--sunken">
+  <div class="mr-container">
+    <div class="mr-section__head">
+      <h2 class="mr-display mr-h-lg">Four steps</h2>
+      <p class="mr-lead">What happens between the upload and the knock on the door.</p>
     </div>
-    <nav class="mr-footer__links">
-      <a href="policies.php#privacy">Privacy Policy</a>
-      <a href="policies.php#terms">Terms of Service</a>
-      <a href="policies.php#security">Security</a>
-      <a href="policies.php#contact">Contact</a>
-    </nav>
-    <span class="mr-footer__copy">© 2026 MedReach Inc. Intelligent healthcare logistics.</span>
-    <a class="mr-attribution" href="https://icons8.com" target="_blank" rel="noopener">Icons by Icons8</a>
-  </footer>
+    <ol class="mr-steps">
+      <li><h3>Send the prescription</h3><p>Photograph it or upload a JPG, PNG or PDF. Add a note for the pharmacist if something is unclear.</p></li>
+      <li><h3>Nearby pharmacies reply</h3><p>Each item is offered to the closest licensed pharmacy that stocks it. If one declines or runs out of time, the next closest gets it.</p></li>
+      <li><h3>You check and confirm</h3><p>See the price from each pharmacy and any suggested substitute. Choose delivery or pickup, and card or cash.</p></li>
+      <li><h3>Follow it to the door</h3><p>Each stage shows in plain words, from the pharmacy packing it to the rider handing it over.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="mr-section">
+  <div class="mr-container mr-split">
+    <div class="mr-stack mr-stack--lg">
+      <h2 class="mr-display mr-h-lg">A sample request, step by step</h2>
+      <p class="mr-lead">One prescription for Amoxicillin 500mg, sent from Colombo 03. The closest pharmacy gets it first, with a reply window before it moves on.</p>
+      <ul class="mr-checks mr-checks--stack">
+        <li><?= mr_icon('checkmark') ?>No fixed lead pharmacy: each item is routed on its own</li>
+        <li><?= mr_icon('checkmark') ?>A pharmacist tells you the price before dispensing, as the NMRA Act requires</li>
+        <li><?= mr_icon('checkmark') ?>A suggested generic only goes ahead if you approve it</li>
+      </ul>
+    </div>
+    <div class="mr-stack">
+      <div class="mr-card">
+        <div class="mr-card__head"><h3 class="mr-card__title">Sent to the closest pharmacies</h3><span class="mr-pill mr-pill--warn">Reply window 05:00</span></div>
+        <ul class="mr-list">
+          <li><span class="mr-icon-chip"><?= mr_icon('pharmacy-shop') ?></span><span class="mr-list__main"><strong>City Health Pharmacy</strong><span class="mr-muted mr-small">1.2 km away · asked first</span></span><span class="mr-pill mr-pill--info">Reviewing</span></li>
+          <li><span class="mr-icon-chip"><?= mr_icon('pharmacy-shop') ?></span><span class="mr-list__main"><strong>CarePlus Meds</strong><span class="mr-muted mr-small">2.8 km away · next if declined</span></span><span class="mr-pill">Waiting</span></li>
+        </ul>
+      </div>
+      <div class="mr-card mr-card--warm">
+        <div class="mr-stack mr-stack--sm">
+          <strong>Pharmacist suggestion</strong>
+          <p class="mr-sub">A generic with the same ingredient and strength costs LKR 120 less. Approve the swap?</p>
+          <div class="mr-row"><span class="mr-btn mr-btn--sm" aria-hidden="true">Keep original</span><span class="mr-btn mr-btn--sm mr-btn--primary" aria-hidden="true">Approve swap</span></div>
+        </div>
+      </div>
+      <p class="mr-muted mr-small">Illustration, not live data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mr-section mr-section--sunken">
+  <div class="mr-container mr-split mr-split--top">
+    <div class="mr-section__head">
+      <h2 class="mr-display mr-h-lg">Before your first order</h2>
+    </div>
+    <div>
+      <details class="mr-faq" open><summary>Can I collect it myself or pay in cash?</summary><p>Yes. Choose delivery or pharmacy pickup when you confirm the order, and pay by card or in cash.</p></details>
+      <details class="mr-faq"><summary>How long does a pharmacy have to reply?</summary><p>Each request has a reply window. If the pharmacy doesn't answer in time, the item moves to the next closest pharmacy.</p></details>
+      <details class="mr-faq"><summary>Can I order for a family member?</summary><p>Yes. Add them under Family, then choose who the order is for when you upload. Each person keeps their own history.</p></details>
+      <details class="mr-faq"><summary>Is there live tracking on a map?</summary><p>No. MedReach shows each stage of the order in words, such as packed, collected and delivered, rather than a live rider location.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="mr-section">
+  <div class="mr-container">
+    <div class="mr-cta">
+      <div class="mr-stack mr-stack--sm">
+        <h2 class="mr-display mr-h-lg">Have a prescription to fill?</h2>
+        <p class="mr-lead">Create a free account and send it in a minute.</p>
+      </div>
+      <a class="mr-btn" href="sign-up.php">Create an account</a>
+    </div>
+  </div>
+</section>

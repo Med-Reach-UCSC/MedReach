@@ -1,27 +1,23 @@
 <?php
 $title = 'System Settings — MedReach';
-$bodyClass = 'mr-page-settings';
+$bodyClass = 'mr-page mr-page-settings';
 $charts = true;
 $active = 'settings';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
-          <h1>System Settings</h1>
+          <h1>System settings</h1>
           <p class="mr-eyebrow">Configure prescription routing and system preferences</p>
         </div>
 
         <div class="mr-dash-header__actions">
           <label class="mr-pharm-search">
-            <img src="presentation/assets/images/icons/filled/454655/search.png" alt="">
-            <input type="search" id="mr-settings-search" placeholder="Search settings..." aria-label="Search settings">
+            <?= mr_icon('search') ?>
+            <input type="search" id="mr-settings-search" placeholder="Search settings…" aria-label="Search settings">
           </label>
 
           <button type="submit" form="mr-settings-form" class="mr-btn mr-btn--primary mr-btn--sm">
-            <img src="presentation/assets/images/icons/filled/ffffff/save.png" alt="" style="width:14px;height:14px;vertical-align:-2px;margin-right:0.35rem;">
+            <?= mr_icon('save', 'mr-heading-icon') ?>
             Save changes
           </button>
         </div>
@@ -30,45 +26,45 @@ $active = 'settings';
       <form id="mr-settings-form" class="mr-dash-content" data-toast="Settings saved.">
 
           <section class="mr-card mr-dash-card">
-            <div class="mr-dash-card__head" style="align-items: flex-start;">
+            <div class="mr-dash-card__head mr-dash-card__head--top">
               <div>
-                <h2 style="display: flex; align-items: center; gap: 0.5rem;">
+                <h2 class="mr-inline">
                   <span class="mr-icon-badge mr-icon-badge--info">
-                    <img src="presentation/assets/images/icons/filled/2d3fd7/broadcasting.png" alt="">
+                    <?= mr_icon('broadcasting') ?>
                   </span>
-                  Broadcast Routing Engine
+                  Broadcast routing engine
                 </h2>
                 <span class="mr-eyebrow">Search radius and forwarding limits for each prescription item</span>
               </div>
               <span class="mr-badge mr-badge--success mr-badge--case-normal">
                 <span class="mr-badge__dot"></span>
-                Engine online
+                Active
               </span>
             </div>
 
-            <div style="display: flex; gap: 2.5rem; flex-wrap: wrap;">
+            <div class="mr-inline mr-inline--wrap">
               <div>
-                <label class="mr-eyebrow mr-eyebrow--mono" style="display: block; margin-bottom: 0.5rem;">Base Radius (km)</label>
+                <span class="mr-field__caption">Base radius (km)</span>
                 <div class="mr-stepper" data-step="1">
                   <button type="button" class="mr-stepper__btn" data-stepper-action="dec" aria-label="Decrease base radius">
-                    <img src="presentation/assets/images/icons/filled/454655/minus.png" alt="">
+                    <?= mr_icon('minus') ?>
                   </button>
                   <span class="mr-stepper__value">45</span>
                   <button type="button" class="mr-stepper__btn" data-stepper-action="inc" aria-label="Increase base radius">
-                    <img src="presentation/assets/images/icons/filled/454655/plus.png" alt="">
+                    <?= mr_icon('plus') ?>
                   </button>
                 </div>
               </div>
 
               <div>
-                <label class="mr-eyebrow mr-eyebrow--mono" style="display: block; margin-bottom: 0.5rem;">Max Forwards per Item</label>
+                <span class="mr-field__caption">Max forwards per item</span>
                 <div class="mr-stepper" data-step="1">
                   <button type="button" class="mr-stepper__btn" data-stepper-action="dec" aria-label="Decrease max forwards">
-                    <img src="presentation/assets/images/icons/filled/454655/minus.png" alt="">
+                    <?= mr_icon('minus') ?>
                   </button>
                   <span class="mr-stepper__value">5</span>
                   <button type="button" class="mr-stepper__btn" data-stepper-action="inc" aria-label="Increase max forwards">
-                    <img src="presentation/assets/images/icons/filled/454655/plus.png" alt="">
+                    <?= mr_icon('plus') ?>
                   </button>
                 </div>
               </div>
@@ -77,17 +73,17 @@ $active = 'settings';
 
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2 style="display: flex; align-items: center; gap: 0.5rem;">
+              <h2 class="mr-inline">
                 <span class="mr-icon-badge mr-icon-badge--info">
-                  <img src="presentation/assets/images/icons/filled/2d3fd7/speed.png" alt="">
+                  <?= mr_icon('speed') ?>
                 </span>
-                Routing Behaviour
+                Routing behaviour
               </h2>
             </div>
 
             <div class="mr-pharmacy-row">
               <div>
-                <strong>Auto-forward on Timeout</strong>
+                <strong>Auto-forward on timeout</strong>
                 <span class="mr-pharmacy-row__muted">Send an item to the next-closest pharmacy when no one responds</span>
               </div>
               <label class="mr-switch">
@@ -97,7 +93,7 @@ $active = 'settings';
             </div>
             <div class="mr-pharmacy-row">
               <div>
-                <strong>Split Multi-item Prescriptions</strong>
+                <strong>Split multi-item prescriptions</strong>
                 <span class="mr-pharmacy-row__muted">Route each item to its own nearest pharmacy</span>
               </div>
               <label class="mr-switch">
@@ -109,37 +105,37 @@ $active = 'settings';
 
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2 style="display: flex; align-items: center; gap: 0.5rem;">
+              <h2 class="mr-inline">
                 <span class="mr-icon-badge mr-icon-badge--accent">
-                  <img src="presentation/assets/images/icons/filled/dd8e1c/high-priority.png" alt="">
+                  <?= mr_icon('high-priority') ?>
                 </span>
-                Alert Preferences
+                Alert preferences
               </h2>
             </div>
 
             <div class="mr-pharmacy-row">
               <div>
-                <strong>Critical System Errors</strong>
-                <span class="mr-pharmacy-row__muted">Immediate push notifications</span>
+                <strong>Critical system errors</strong>
+                <span class="mr-pharmacy-row__muted">Email straight away</span>
               </div>
               <label class="mr-switch">
-                <input type="checkbox" aria-label="Critical System Errors" checked>
+                <input type="checkbox" aria-label="Critical system errors" checked>
                 <span class="mr-switch__track"></span>
               </label>
             </div>
             <div class="mr-pharmacy-row">
               <div>
-                <strong>Provider Status Updates</strong>
+                <strong>Provider status updates</strong>
                 <span class="mr-pharmacy-row__muted">Daily digest email</span>
               </div>
               <label class="mr-switch">
-                <input type="checkbox" aria-label="Provider Status Updates">
+                <input type="checkbox" aria-label="Provider status updates">
                 <span class="mr-switch__track"></span>
               </label>
             </div>
             <div class="mr-pharmacy-row">
               <div>
-                <strong>Unfilled Prescription Alerts</strong>
+                <strong>Unfilled prescription alerts</strong>
                 <span class="mr-pharmacy-row__muted">When an item runs out of pharmacies to try</span>
               </div>
               <label class="mr-switch">
@@ -150,21 +146,20 @@ $active = 'settings';
           </section>
 
           <section class="mr-card mr-dash-card mr-span-2">
-            <div class="mr-dash-card__head" style="align-items: flex-start;">
+            <div class="mr-dash-card__head mr-dash-card__head--top">
               <div>
-                <h2 style="display: flex; align-items: center; gap: 0.5rem;">
+                <h2 class="mr-inline">
                   <span class="mr-icon-badge mr-icon-badge--info">
-                    <img src="presentation/assets/images/icons/filled/2d3fd7/route.png" alt="">
+                    <?= mr_icon('route') ?>
                   </span>
-                  Global Routing Parameters
+                  Global routing parameters
                 </h2>
                 <span class="mr-eyebrow">Limits applied when broadcasting new prescriptions</span>
               </div>
-              <span class="mr-badge mr-badge--pill mr-badge--case-normal">Config v2.4</span>
             </div>
 
-            <div class="mr-stat-grid-3" style="grid-template-columns: 1fr 1fr;">
-              <div style="text-align: center;">
+            <div class="mr-gauges">
+              <div class="mr-gauge">
                 <div class="mr-spend-ring">
                   <canvas id="mr-radius-gauge-chart" role="img" aria-label="Max dispatch radius: 45 km"></canvas>
                   <div class="mr-spend-ring__inner">
@@ -172,11 +167,11 @@ $active = 'settings';
                     <strong>45 km</strong>
                   </div>
                 </div>
-                <label class="mr-eyebrow mr-eyebrow--mono" for="mr-radius-slider" style="display: block; margin-bottom: 0.5rem;">Max Dispatch Radius</label>
+                <label class="mr-field__caption" for="mr-radius-slider">Max dispatch radius</label>
                 <input type="range" id="mr-radius-slider" class="mr-range" min="0" max="100" value="45">
               </div>
 
-              <div style="text-align: center;">
+              <div class="mr-gauge">
                 <div class="mr-spend-ring">
                   <canvas id="mr-timeout-gauge-chart" role="img" aria-label="Response timeout: 120 seconds"></canvas>
                   <div class="mr-spend-ring__inner">
@@ -184,18 +179,18 @@ $active = 'settings';
                     <strong>120s</strong>
                   </div>
                 </div>
-                <label class="mr-eyebrow mr-eyebrow--mono" for="mr-timeout-slider" style="display: block; margin-bottom: 0.5rem;">Response Timeout</label>
+                <label class="mr-field__caption" for="mr-timeout-slider">Response timeout</label>
                 <input type="range" id="mr-timeout-slider" class="mr-range" min="0" max="180" value="120">
               </div>
             </div>
           </section>
 
           <section class="mr-card mr-courier-card">
-            <h2 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
-              <img src="presentation/assets/images/icons/filled/ffffff/clipboard.png" alt="" style="width:18px;height:18px;">
-              System Manifest
+            <h2 class="mr-inline">
+              <?= mr_icon('clipboard', 'mr-heading-icon') ?>
+              System manifest
             </h2>
-            <p style="color: rgba(255,255,255,0.8); margin: 0 0 1rem;">Current configuration</p>
+            <p class="mr-courier-card__note">Current configuration</p>
 
             <div class="mr-manifest">
               <div class="mr-manifest__row">
@@ -216,70 +211,61 @@ $active = 'settings';
               <div class="mr-manifest__row">
                 <span>Payments</span>
                 <span class="mr-manifest__leader"></span>
-                <strong>Card + COD</strong>
+                <strong>Card or cash on delivery</strong>
               </div>
             </div>
 
-            <button type="submit" form="mr-settings-form" class="mr-btn mr-btn--dark mr-btn--block">Apply changes</button>
+            <button type="submit" form="mr-settings-form" class="mr-btn mr-btn--light mr-btn--block">Apply changes</button>
           </section>
 
           <section class="mr-card mr-dash-card mr-span-2">
             <div class="mr-dash-card__head">
-              <h2 style="display: flex; align-items: center; gap: 0.5rem;">
+              <h2 class="mr-inline">
                 <span class="mr-icon-badge mr-icon-badge--info">
-                  <img src="presentation/assets/images/icons/filled/2d3fd7/user.png" alt="">
+                  <?= mr_icon('route') ?>
                 </span>
-                Admin Profile
+                Location lookup
               </h2>
+              <span class="mr-badge mr-badge--pill mr-badge--case-normal">OpenStreetMap</span>
             </div>
+            <p class="mr-dash-card__lede">Patient and pharmacy addresses are turned into map coordinates once, when they are saved. Distances are worked out from those coordinates, so no map is shown and no live location is used.</p>
 
             <div class="mr-auth-form mr-auth-form--grid">
               <label class="mr-field">
-                <span>Full Name</span>
-                <div class="mr-field__input">
-                  <input type="text" value="Dilani Perera">
-                </div>
-              </label>
-              <label class="mr-field">
-                <span>Admin Designation</span>
-                <div class="mr-field__input">
-                  <input type="text" value="System Operator 01">
-                </div>
-              </label>
-              <label class="mr-field">
-                <span>Contact Email</span>
-                <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/mail.png" alt="">
-                  <input type="email" value="admin@medreach.lk">
-                </div>
-              </label>
-              <label class="mr-field">
-                <span>Department</span>
+                <span>Search limited to</span>
                 <div class="mr-field__input">
                   <select>
-                    <option selected>Logistics &amp; Routing</option>
-                    <option>System Administration</option>
-                    <option>Security &amp; Compliance</option>
-                    <option>Provider Relations</option>
+                    <option selected>Sri Lanka only</option>
+                    <option>Western Province only</option>
+                  </select>
+                </div>
+              </label>
+              <label class="mr-field">
+                <span>Distance measured as</span>
+                <div class="mr-field__input">
+                  <select>
+                    <option selected>Straight-line distance</option>
                   </select>
                 </div>
               </label>
               <label class="mr-field mr-field--span2">
-                <span>Auth Token Expiry</span>
+                <span>If an address can't be found</span>
                 <div class="mr-field__input">
-                  <img class="mr-field__icon" src="presentation/assets/images/icons/filled/757687/lock--v1.png" alt="">
-                  <input type="text" value="90 Days (Enforced)" readonly>
+                  <select>
+                    <option selected>Ask the user to check the address</option>
+                    <option>Use the city centre</option>
+                  </select>
                 </div>
               </label>
             </div>
           </section>
 
           <section class="mr-card mr-courier-card">
-            <h2 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
-              <img src="presentation/assets/images/icons/filled/ffffff/flow-chart.png" alt="" style="width:18px;height:18px;">
-              Routing Summary
+            <h2 class="mr-inline">
+              <?= mr_icon('flow-chart', 'mr-heading-icon') ?>
+              Routing summary
             </h2>
-            <p style="color: rgba(255,255,255,0.8); margin: 0 0 1rem;">Applies to new requests</p>
+            <p class="mr-courier-card__note">Applies to new requests</p>
 
             <div class="mr-manifest">
               <div class="mr-manifest__row">
@@ -288,7 +274,7 @@ $active = 'settings';
                 <strong>Nearest first</strong>
               </div>
               <div class="mr-manifest__row">
-                <span>Base Radius</span>
+                <span>Base radius</span>
                 <span class="mr-manifest__leader"></span>
                 <strong>45 km</strong>
               </div>
@@ -309,13 +295,13 @@ $active = 'settings';
               </div>
             </div>
 
-            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.75); margin: 0 0 1rem;">
+            <p class="mr-courier-card__note">
               Changes apply to new prescription requests only. Orders already in progress keep their current routing.
             </p>
 
-            <button type="submit" form="mr-settings-form" class="mr-btn mr-btn--dark mr-btn--block">Apply changes</button>
+            <button type="submit" form="mr-settings-form" class="mr-btn mr-btn--light mr-btn--block">Apply changes</button>
           </section>
 
       </form>
-    </main>
-  </div>
+    
+  

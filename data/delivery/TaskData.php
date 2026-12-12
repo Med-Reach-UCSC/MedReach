@@ -41,7 +41,9 @@ function mr_delivery_find_owned(int $deliveryId, int $riderId): ?array
 {
   $stmt = mr_db()->prepare(
     "SELECT d.delivery_id, d.dropoff_address, d.cod_amount, d.status, d.created_at,
-            p.name AS pharmacy_name, p.city AS pharmacy_city, p.address AS pharmacy_address
+            p.name AS pharmacy_name, p.city AS pharmacy_city, p.address AS pharmacy_address,
+            (SELECT u.phone FROM PHARMACIST ph JOIN `USER` u ON u.user_id = ph.user_id
+             WHERE ph.pharmacy_id = p.pharmacy_id ORDER BY ph.pharmacist_id LIMIT 1) AS pharmacy_phone
      FROM DELIVERY d
      JOIN PHARMACY p ON p.pharmacy_id = d.pharmacy_id
      WHERE d.delivery_id = ? AND d.delivery_person_id = ?"

@@ -1,17 +1,13 @@
 <?php
 $title = 'Order Confirmed — MedReach';
-$bodyClass = 'mr-page-confirm';
+$bodyClass = 'mr-page mr-page-confirm';
 $active = 'orders';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <section class="mr-confirm-hero">
         <span class="mr-icon-badge mr-icon-badge--success mr-icon-badge--lg">
-          <img src="presentation/assets/images/icons/filled/1f9d6b/checkmark.png" alt="">
+          <?= mr_icon('checkmark') ?>
         </span>
-        <h1>Order Confirmed</h1>
+        <h1>Order confirmed</h1>
         <p>Your prescription is being processed. We've sent a confirmation email with all the details.</p>
       </section>
 
@@ -20,11 +16,11 @@ $active = 'orders';
 
           <section class="mr-card mr-confirm-ref">
             <div>
-              <span class="mr-eyebrow mr-eyebrow--mono">Order Reference</span>
+              <span class="mr-eyebrow">Order reference</span>
               <strong class="mr-confirm-ref__value">#ORD-8472</strong>
             </div>
             <div class="mr-confirm-ref__eta">
-              <span class="mr-eyebrow mr-eyebrow--mono">Estimated Arrival</span>
+              <span class="mr-eyebrow">Estimated arrival</span>
               <strong>Today, 2:00 PM – 4:00 PM</strong>
             </div>
           </section>
@@ -32,23 +28,23 @@ $active = 'orders';
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>
-                <img class="mr-heading-icon" src="presentation/assets/images/icons/filled/757687/delivery.png" alt="">
-                Delivery Method Confirmed
+                <?= mr_icon('delivery', 'mr-heading-icon') ?>
+                Delivery method confirmed
               </h2>
             </div>
 
             <div class="mr-confirm-methods">
               <div class="mr-confirm-method is-selected">
-                <img src="presentation/assets/images/icons/filled/ffffff/speed.png" alt="">
+                <?= mr_icon('speed') ?>
                 <div>
-                  <strong>Express Delivery</strong>
-                  <small>To 123 Healthcare Blvd, Apt 4B</small>
+                  <strong>Express delivery</strong>
+                  <small>To 12 Galle Road, Colombo 03</small>
                 </div>
               </div>
               <div class="mr-confirm-method">
-                <img src="presentation/assets/images/icons/filled/454655/shop.png" alt="">
+                <?= mr_icon('shop') ?>
                 <div>
-                  <strong>Pharmacy Pickup</strong>
+                  <strong>Pharmacy pickup</strong>
                   <small>Not selected for this order</small>
                 </div>
               </div>
@@ -58,10 +54,10 @@ $active = 'orders';
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2>
-                <img class="mr-heading-icon" src="presentation/assets/images/icons/filled/757687/pill.png" alt="">
-                Prescription Summary
+                <?= mr_icon('pill', 'mr-heading-icon') ?>
+                Prescription summary
               </h2>
-              <span class="mr-eyebrow mr-eyebrow--mono">2 Items</span>
+              <span class="mr-eyebrow">2 Items</span>
             </div>
 
             <div class="mr-order-lines">
@@ -69,29 +65,29 @@ $active = 'orders';
                 <div class="mr-order-lines__row">
                   <span>Amoxicillin 500mg <small>Capsules · 30 Day Supply</small></span>
                   <i class="mr-order-lines__rule"></i>
-                  <strong>LKR 12.50</strong>
+                  <strong>LKR 1,250.00</strong>
                 </div>
                 <div class="mr-order-lines__row">
                   <span>Albuterol Sulfate Inhaler <small>90mcg · 1 Unit</small></span>
                   <i class="mr-order-lines__rule"></i>
-                  <strong>LKR 45.00</strong>
+                  <strong>LKR 2,480.00</strong>
                 </div>
               </div>
               <div class="mr-order-lines__summary">
                 <div class="mr-order-lines__row">
                   <span>Subtotal</span>
                   <i class="mr-order-lines__rule"></i>
-                  <strong>LKR 57.50</strong>
+                  <strong>LKR 3,730.00</strong>
                 </div>
                 <div class="mr-order-lines__row mr-order-lines__row--success">
-                  <span>Delivery Fee</span>
+                  <span>Delivery fee</span>
                   <i class="mr-order-lines__rule"></i>
                   <strong>Free</strong>
                 </div>
                 <div class="mr-order-lines__row mr-order-lines__row--total">
-                  <span>Total (Cash)</span>
+                  <span>Total (cash)</span>
                   <i class="mr-order-lines__rule"></i>
-                  <strong>LKR 57.50</strong>
+                  <strong>LKR 3,730.00</strong>
                 </div>
               </div>
             </div>
@@ -103,28 +99,28 @@ $active = 'orders';
 
           <section class="mr-card mr-courier-card mr-payment-card">
             <span class="mr-payment-card__label">
-              <img src="presentation/assets/images/icons/filled/ffffff/cash.png" alt="">
-              Payment Status
+              <?= mr_icon('cash') ?>
+              Payment status
             </span>
-            <h2>Cash on Delivery</h2>
+            <h2>Cash on delivery</h2>
             <p>Your payment method is confirmed. Please prepare exact change if possible for our delivery partner to ensure a smooth handoff.</p>
             <div class="mr-payment-card__due">
-              <span>Amount Due</span>
-              <strong>LKR 57.50</strong>
+              <span>Amount due</span>
+              <strong>LKR 3,730.00</strong>
             </div>
           </section>
 
           <div class="mr-confirm-actions">
             <a href="track-order-status.php" class="mr-btn mr-btn--primary mr-btn--block">
-              <img src="presentation/assets/images/icons/filled/ffffff/delivery.png" alt="">
-              Track Order
+              <?= mr_icon('delivery') ?>
+              Track order
             </a>
-            <a href="patient-dashboard.php" class="mr-btn mr-btn--light mr-btn--block">Return to Dashboard</a>
+            <a href="patient-dashboard.php" class="mr-btn mr-btn--light mr-btn--block">Return to dashboard</a>
           </div>
 
           <section class="mr-card mr-help-card">
             <span class="mr-icon-badge mr-icon-badge--info">
-              <img src="presentation/assets/images/icons/filled/2d3fd7/help.png" alt="">
+              <?= mr_icon('help') ?>
             </span>
             <div>
               <strong>Need assistance?</strong>
@@ -135,7 +131,7 @@ $active = 'orders';
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <?php require __DIR__ . '/../partials/modal-support.php'; ?>

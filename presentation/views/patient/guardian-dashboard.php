@@ -1,30 +1,26 @@
 <?php
-$title = 'Family Dashboard — MedReach';
+$title = 'Family — MedReach';
 $active = 'family';
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
-          <h1>Good morning, Nimal</h1>
+          <h1>Welcome back, <?= htmlspecialchars($_SESSION['name'] ?? '') ?></h1>
           <p class="mr-eyebrow">Managing 2 family members</p>
         </div>
 
         <div class="mr-dash-header__actions">
           <label class="mr-roster-filter">
-            <img src="presentation/assets/images/icons/filled/454655/filter.png" alt="">
+            <?= mr_icon('filter') ?>
             <select data-row-filter="mr-guardian-table" aria-label="Filter by patient">
               <option value="">All patients</option>
               <option value="amma">Amma</option>
               <option value="seeya">Seeya</option>
             </select>
           </label>
-          <a class="mr-btn mr-btn--dark mr-btn--sm" href="patient-order.php">New request</a>
+          <a class="mr-btn mr-btn--primary mr-btn--sm" href="patient-order.php">New order</a>
 
           <a class="mr-notif-btn mr-notif-btn--header" href="notifications.php" aria-label="Notifications">
-            <img src="presentation/assets/images/icons/filled/1a1b24/appointment-reminders.png" alt="">
+            <?= mr_icon('appointment-reminders') ?>
             <span class="mr-notif-btn__dot" aria-hidden="true"></span>
           </a>
         </div>
@@ -35,7 +31,7 @@ $active = 'family';
 
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2>Active logistics</h2>
+              <h2>Active orders</h2>
               <span class="mr-badge mr-badge--info">3 active</span>
             </div>
 
@@ -44,7 +40,7 @@ $active = 'family';
                 <thead>
                   <tr>
                     <th>Patient</th>
-                    <th>Tracking ID</th>
+                    <th>Order</th>
                     <th>Prescription</th>
                     <th class="mr-pay-table__amount">Status</th>
                   </tr>
@@ -52,12 +48,12 @@ $active = 'family';
                 <tbody>
                   <tr data-filter-value="amma">
                     <td>
-                      <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <div class="mr-inline">
                         <span class="mr-avatar">A</span>
                         <strong>Amma</strong>
                       </div>
                     </td>
-                    <td class="mr-eyebrow mr-eyebrow--mono"><a class="mr-link" href="track-order-status.php">TRK-892A</a></td>
+                    <td class="mr-eyebrow"><a class="mr-link" href="track-order-status.php">#ORD-8924</a></td>
                     <td>
                       Lisinopril 10mg<br>
                       <span class="mr-eyebrow">90-day supply</span>
@@ -68,28 +64,28 @@ $active = 'family';
                   </tr>
                   <tr data-filter-value="seeya">
                     <td>
-                      <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <div class="mr-inline">
                         <span class="mr-avatar">S</span>
                         <strong>Seeya</strong>
                       </div>
                     </td>
-                    <td class="mr-eyebrow mr-eyebrow--mono"><a class="mr-link" href="track-order-status.php">TRK-441B</a></td>
+                    <td class="mr-eyebrow"><a class="mr-link" href="track-order-status.php">#ORD-8931</a></td>
                     <td>
                       Salbutamol Inhaler<br>
                       <span class="mr-eyebrow">Refill 2 of 3</span>
                     </td>
                     <td class="mr-pay-table__amount">
-                      <span class="mr-badge mr-badge--success mr-badge--case-normal">Arriving today</span>
+                      <span class="mr-badge mr-badge--success mr-badge--case-normal">Ready for pickup</span>
                     </td>
                   </tr>
                   <tr data-filter-value="amma">
                     <td>
-                      <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <div class="mr-inline">
                         <span class="mr-avatar">A</span>
                         <strong>Amma</strong>
                       </div>
                     </td>
-                    <td class="mr-eyebrow mr-eyebrow--mono"><a class="mr-link" href="track-order-status.php">TRK-112C</a></td>
+                    <td class="mr-eyebrow"><a class="mr-link" href="track-order-status.php">#ORD-8925</a></td>
                     <td>
                       Atorvastatin 20mg<br>
                       <span class="mr-eyebrow">Awaiting pharmacy</span>
@@ -102,7 +98,7 @@ $active = 'family';
               </table>
             </div>
 
-            <p style="text-align: center; margin-top: 1rem;">
+            <p class="mr-card-foot">
               <a class="mr-link mr-link--strong" href="order-history.php">View full history</a>
             </p>
           </section>
@@ -110,77 +106,65 @@ $active = 'family';
           <div class="mr-guardian-grid-2">
             <section class="mr-card mr-help-card mr-help-card--alert">
               <span class="mr-icon-badge mr-icon-badge--danger">
-                <img src="presentation/assets/images/icons/filled/d6534a/error.png" alt="">
+                <?= mr_icon('error') ?>
               </span>
               <div>
                 <strong>Action required</strong>
-                <p>Seeya's inhaler prescription has expired. Upload a new one so the refill can be routed.</p>
-                <a class="mr-btn mr-btn--ghost mr-btn--sm" href="patient-order.php" style="margin-top: 0.75rem;">Upload new Rx</a>
+                <p>Seeya's inhaler prescription expired on 2 Nov 2026. Upload a new one to order the next refill.</p>
+                <a class="mr-btn mr-btn--ghost mr-btn--sm" href="patient-order.php">Upload new prescription</a>
               </div>
             </section>
 
             <section class="mr-card mr-dash-card">
-              <span class="mr-eyebrow mr-eyebrow--mono">Adherence score</span>
-              <div style="display: flex; align-items: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
-                <strong class="mr-dash-stat__value mr-dash-stat__value--active" style="font-size: 1.75rem;">98%</strong>
-                <span class="mr-badge mr-badge--success mr-badge--case-normal">
-                  <img src="presentation/assets/images/icons/filled/1f9d6b/positive-dynamic.png" alt="">
-                  +2%
-                </span>
-              </div>
-              <div class="mr-med-stats__bar" style="margin-top: 1rem;">
-                <div class="mr-med-stats__fill" style="width: 98%; background-color: var(--mr-color-primary);"></div>
-              </div>
-            </section>
+              <div class="mr-dash-card__head">
+              <h2>This month</h2>
+                </div>
+                <dl class="mr-modal__list">
+                <div><dt>Orders placed</dt><dd>3</dd></div>
+                <div><dt>Spent</dt><dd>LKR 6,420</dd></div>
+                <div><dt>Waiting for a pharmacy</dt><dd>1</dd></div>
+                </dl>
+                </section>
           </div>
 
         </div>
 
         <div class="mr-dash-col">
 
-          <section class="mr-card mr-med-stats">
+          <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
-              <h2>Patient roster</h2>
-              <a href="manage-patients.php">+ Add</a>
+              <h2>Family members</h2>
+              <a href="manage-patients.php">Manage</a>
             </div>
 
-            <div class="mr-pharmacy-row" style="align-items: center;">
-              <div style="flex-direction: row; align-items: center; gap: 0.5rem;">
+            <div class="mr-pharmacy-row">
+              <span class="mr-user-cell">
                 <span class="mr-avatar">A</span>
                 <span>
                   <strong>Amma</strong>
-                  <span class="mr-eyebrow mr-eyebrow--mono" style="display: block;">Stable</span>
+                  <span class="mr-eyebrow">2 active orders</span>
                 </span>
-              </div>
+              </span>
+            <a class="mr-link" href="order-history.php">History</a>
             </div>
-            <div class="mr-pharmacy-row" style="align-items: center;">
-              <div style="flex-direction: row; align-items: center; gap: 0.5rem;">
+            <div class="mr-pharmacy-row">
+              <span class="mr-user-cell">
                 <span class="mr-avatar">S</span>
                 <span>
                   <strong>Seeya</strong>
-                  <span class="mr-eyebrow mr-eyebrow--mono" style="display: block;">Monitoring</span>
+                  <span class="mr-eyebrow">Prescription expired</span>
                 </span>
-              </div>
+              </span>
+            <a class="mr-link" href="order-history.php">History</a>
             </div>
           </section>
 
-          <section class="mr-card mr-dash-card">
-            <div class="mr-dash-card__head">
-              <h2>Upcoming refills</h2>
-            </div>
-            <div class="mr-refill">
-              <strong>Amma · Lisinopril 10mg</strong>
-              <span class="mr-refill__line"></span>
-              <span class="mr-eyebrow mr-eyebrow--mono">Oct 12</span>
-            </div>
-            <div class="mr-refill">
-              <strong>Seeya · Salbutamol Inhaler</strong>
-              <span class="mr-refill__line"></span>
-              <span class="mr-eyebrow mr-eyebrow--mono">Oct 18</span>
-            </div>
-          </section>
+          <?php $mr_refills = [
+            ['date' => date('Y-m-d', strtotime('+5 days')), 'name' => 'Lisinopril 10mg', 'for' => 'Amma', 'pharmacy' => 'CityHealth Pharmacy', 'order' => 'ORD-7380', 'qty' => 30, 'per_day' => 1],
+            ['date' => date('Y-m-d', strtotime('+11 days')), 'name' => 'Salbutamol inhaler', 'for' => 'Seeya', 'pharmacy' => 'Union Chemists', 'order' => 'ORD-7351', 'qty' => 200, 'per_day' => 4],
+          ]; require __DIR__ . '/../partials/refill-calendar.php'; ?>
 
         </div>
       </div>
-    </main>
-  </div>
+    
+  

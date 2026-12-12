@@ -4,14 +4,10 @@ $active = 'requests';
 
 $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $r) => !$r['is_quoted']));
 ?>
-  <div class="mr-dashboard">
-    <?php require __DIR__ . '/../partials/sidebar.php'; ?>
-
-    <main class="mr-dash-main">
       <header class="mr-dash-header">
         <div>
           <h1>Orders</h1>
-          <p class="mr-eyebrow">Queue synced 2 min ago</p>
+          <p class="mr-eyebrow">Orders you have accepted, by stage</p>
         </div>
 
         <div class="mr-dash-header__actions">
@@ -41,7 +37,7 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
           <section class="mr-card mr-dash-card">
             <div class="mr-dash-card__head">
               <h2 data-stage-title>Preparing</h2>
-              <span class="mr-eyebrow mr-eyebrow--mono" data-stage-count>2 orders</span>
+              <span class="mr-eyebrow" data-stage-count>2 orders</span>
             </div>
 
             <div class="mr-dash-col" data-stage-list>
@@ -53,12 +49,12 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
                     <span class="mr-avatar"><?= htmlspecialchars(mb_strtoupper(mb_substr($mr_r['patient_first_name'], 0, 2))) ?></span>
                     <div>
                       <strong><?= htmlspecialchars($mr_r['patient_first_name']) ?></strong>
-                      <span class="mr-eyebrow mr-eyebrow--mono">Prescription #<?= $mr_r['prescription_id'] ?></span>
+                      <span class="mr-eyebrow">Prescription #<?= $mr_r['prescription_id'] ?></span>
                     </div>
                   </div>
                   <div class="mr-order__tags">
                     <span class="mr-eyebrow mr-eyebrow--accent"><?= date('j M, g:i A', strtotime($mr_r['created_at'])) ?></span>
-                    <a class="mr-btn mr-btn--dark mr-btn--sm" href="prescription-request.php?id=<?= $mr_r['prescription_id'] ?>">Review request</a>
+                    <a class="mr-btn mr-btn--primary mr-btn--sm" href="prescription-request.php?id=<?= $mr_r['prescription_id'] ?>">Review request</a>
                   </div>
                 </div>
               </article>
@@ -70,11 +66,11 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
                     <span class="mr-avatar">SW</span>
                     <div>
                       <strong>Sachini Wijesinghe</strong>
-                      <span class="mr-eyebrow mr-eyebrow--mono">ID: #ORD-9918</span>
+                      <span class="mr-eyebrow">ID: #ORD-9918</span>
                     </div>
                   </div>
                   <div class="mr-order__tags">
-                    <span class="mr-eyebrow mr-eyebrow--mono">2 items</span>
+                    <span class="mr-eyebrow">2 items</span>
                     <span class="mr-badge mr-badge--info mr-badge--case-normal">Awaiting courier</span>
                   </div>
                 </div>
@@ -86,12 +82,44 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
                     <span class="mr-avatar">RD</span>
                     <div>
                       <strong>Ruwan Dissanayake</strong>
-                      <span class="mr-eyebrow mr-eyebrow--mono">ID: #ORD-9902</span>
+                      <span class="mr-eyebrow">ID: #ORD-9902</span>
                     </div>
                   </div>
                   <div class="mr-order__tags">
-                    <span class="mr-eyebrow mr-eyebrow--mono">Today, 09:10 AM</span>
+                    <span class="mr-eyebrow">Today, 09:10 AM</span>
                     <span class="mr-badge mr-badge--success mr-badge--case-normal">Delivered</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="mr-order" data-stage="completed" hidden>
+                <div class="mr-order__head">
+                  <div class="mr-order__id">
+                    <span class="mr-avatar">TW</span>
+                    <div>
+                      <strong>Tharindu Wickramasinghe</strong>
+                      <span class="mr-eyebrow">ID: #ORD-9897</span>
+                    </div>
+                  </div>
+                  <div class="mr-order__tags">
+                    <span class="mr-eyebrow">Yesterday, 4:40 PM</span>
+                    <span class="mr-badge mr-badge--danger mr-badge--case-normal">Cancelled by patient</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="mr-order" data-stage="completed" hidden>
+                <div class="mr-order__head">
+                  <div class="mr-order__id">
+                    <span class="mr-avatar">MG</span>
+                    <div>
+                      <strong>Malini Gunasekara</strong>
+                      <span class="mr-eyebrow">ID: #ORD-9890</span>
+                    </div>
+                  </div>
+                  <div class="mr-order__tags">
+                    <span class="mr-eyebrow">Yesterday, 11:15 AM</span>
+                    <span class="mr-badge mr-badge--danger mr-badge--case-normal">Declined by you</span>
                   </div>
                 </div>
               </article>
@@ -104,7 +132,7 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
                     <span class="mr-avatar">NF</span>
                     <div>
                       <strong>Nimali Fernando</strong>
-                      <span class="mr-eyebrow mr-eyebrow--mono">ID: #ORD-9921</span>
+                      <span class="mr-eyebrow">ID: #ORD-9921</span>
                     </div>
                   </div>
                   <div class="mr-order__tags">
@@ -115,22 +143,22 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
 
                 <div class="mr-order-row">
                   <span class="mr-icon-badge mr-icon-badge--accent">
-                    <img src="presentation/assets/images/icons/filled/dd8e1c/pill.png" alt="">
+                    <?= mr_icon('pill') ?>
                   </span>
                   <div class="mr-order-row__info">
                     <strong>Amoxicillin 500mg</strong>
-                    <span class="mr-eyebrow mr-eyebrow--mono">Capsules &middot; Qty: 21 &middot; Take 1 cap 3x daily</span>
+                    <span class="mr-eyebrow">Capsules &middot; Qty: 21 &middot; Take 1 cap 3x daily</span>
                   </div>
                   <button type="button" class="mr-btn mr-btn--muted mr-btn--sm" data-once="Prepared">Mark prepared</button>
                 </div>
 
                 <div class="mr-order-row">
                   <span class="mr-icon-badge mr-icon-badge--success">
-                    <img src="presentation/assets/images/icons/filled/1f9d6b/checkmark.png" alt="">
+                    <?= mr_icon('checkmark') ?>
                   </span>
                   <div class="mr-order-row__info">
                     <strong>Fluticasone Propionate</strong>
-                    <span class="mr-eyebrow mr-eyebrow--mono">Nasal Spray &middot; Qty: 1 &middot; 2 sprays per nostril</span>
+                    <span class="mr-eyebrow">Nasal Spray &middot; Qty: 1 &middot; 2 sprays per nostril</span>
                   </div>
                   <span class="mr-badge mr-badge--success mr-badge--case-normal">Prepared</span>
                 </div>
@@ -143,7 +171,7 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
 
                 <div class="mr-request-card__actions">
                   <button type="button" class="mr-btn mr-btn--muted mr-btn--sm" data-modal-open="mr-hold-modal" data-subject="#ORD-9921">Hold issue</button>
-                  <button type="button" class="mr-btn mr-btn--dark mr-btn--sm" data-stage-move="ready" data-toast="#ORD-9921 is ready — a courier will be assigned.">Complete preparation</button>
+                  <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-stage-move="ready" data-toast="#ORD-9921 is ready — a courier will be assigned.">Complete preparation</button>
                 </div>
               </article>
 
@@ -153,13 +181,13 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
                     <span class="mr-avatar">KP</span>
                     <div>
                       <strong>Kasun Perera</strong>
-                      <span class="mr-eyebrow mr-eyebrow--mono">ID: #ORD-9924</span>
+                      <span class="mr-eyebrow">ID: #ORD-9924</span>
                     </div>
                   </div>
                   <div class="mr-order__tags">
-                    <span class="mr-eyebrow mr-eyebrow--mono">3 items</span>
+                    <span class="mr-eyebrow">3 items</span>
                     <span class="mr-badge mr-badge--info mr-badge--case-normal">Courier wait</span>
-                    <button type="button" class="mr-btn mr-btn--dark mr-btn--sm" data-once="Preparing" data-toast="Started preparing #ORD-9924.">Start preparing</button>
+                    <button type="button" class="mr-btn mr-btn--primary mr-btn--sm" data-once="Preparing" data-toast="Started preparing #ORD-9924.">Start preparing</button>
                   </div>
                 </div>
               </article>
@@ -174,11 +202,11 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
           <section class="mr-card mr-courier-card">
             <div class="mr-courier-card__top">
               <div class="mr-courier-card__profile">
-                <span class="mr-avatar mr-courier-card__avatar">SC</span>
+                <span class="mr-avatar mr-courier-card__avatar">KP</span>
                 <div>
-                  <span class="mr-courier-card__label">Next Arrival</span>
-                  <strong class="mr-courier-card__name">SwiftCare Courier</strong>
-                  <span class="mr-courier-card__rating">Picking up 4 orders</span>
+                  <span class="mr-courier-card__label">Next rider pickup</span>
+                  <strong class="mr-courier-card__name">Kasun P.</strong>
+                  <span class="mr-courier-card__rating">Collecting #ORD-9918</span>
                 </div>
               </div>
               <div class="mr-courier-card__eta">
@@ -188,7 +216,7 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
             </div>
 
             <div class="mr-courier-card__actions">
-              <button type="button" class="mr-btn mr-btn--light" data-modal-open="mr-schedule-modal">View schedule</button>
+              <button type="button" class="mr-btn mr-btn--light" data-modal-open="mr-schedule-modal">All pickups today</button>
             </div>
           </section>
 
@@ -206,10 +234,19 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
             </div>
           </section>
 
+          <section class="mr-card mr-dash-card">
+            <h2>Before the rider collects</h2>
+            <ul class="mr-auth-features">
+              <li><?= mr_icon('checkmark') ?> Check each item against the approved quote</li>
+              <li><?= mr_icon('checkmark') ?> Seal the bag and write the order ID on it</li>
+              <li><?= mr_icon('checkmark') ?> Note any substitution on the bag label</li>
+            </ul>
+          </section>
+
         </div>
       </div>
-    </main>
-  </div>
+    
+  
 
   <div class="mr-modal" id="mr-hold-modal">
     <div class="mr-modal__backdrop" data-modal-close></div>
@@ -217,7 +254,7 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
       <div class="mr-modal__head">
         <h2>Hold <span data-subject-slot="order"></span></h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
@@ -226,7 +263,7 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
           <span>Issue</span>
           <div class="mr-field__input">
             <select required>
-              <option value="" disabled selected>Select...</option>
+              <option value="" disabled selected>Select…</option>
               <option>Prescription unclear</option>
               <option>Dosage needs confirmation</option>
               <option>Item can't be filled today</option>
@@ -236,12 +273,12 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
         </label>
         <label class="mr-field">
           <span>Note to patient</span>
-          <textarea rows="3" placeholder="Explain what's needed to continue..."></textarea>
+          <textarea rows="3" placeholder="Explain what's needed to continue…"></textarea>
         </label>
 
         <div class="mr-modal__actions">
           <button type="button" class="mr-btn mr-btn--ghost mr-btn--sm" data-modal-close>Cancel</button>
-          <button type="submit" class="mr-btn mr-btn--dark mr-btn--sm">Put on hold</button>
+          <button type="submit" class="mr-btn mr-btn--primary mr-btn--sm">Put on hold</button>
         </div>
       </form>
     </div>
@@ -251,16 +288,16 @@ $mr_new_requests = array_values(array_filter(mr_pharmacy_requests(), fn (array $
     <div class="mr-modal__backdrop" data-modal-close></div>
     <div class="mr-modal__card mr-card">
       <div class="mr-modal__head">
-        <h2>Courier pickups today</h2>
+        <h2>Rider pickups today</h2>
         <button type="button" class="mr-modal__close" data-modal-close aria-label="Close">
-          <img src="presentation/assets/images/icons/filled/1a1b24/multiply.png" alt="">
+          <?= mr_icon('multiply') ?>
         </button>
       </div>
 
       <dl class="mr-modal__list">
-        <div><dt>11:00 AM · SwiftCare Courier</dt><dd>4 orders</dd></div>
-        <div><dt>01:30 PM · Ruwan K.</dt><dd>2 orders</dd></div>
-        <div><dt>04:00 PM · Kasun P.</dt><dd>3 orders</dd></div>
+        <div><dt>11:00 AM, Kasun P.</dt><dd>#ORD-9918</dd></div>
+        <div><dt>1:30 PM, Ruwan K.</dt><dd>#ORD-9921</dd></div>
+        <div><dt>4:00 PM, not assigned yet</dt><dd>#ORD-9924</dd></div>
       </dl>
 
       <div class="mr-modal__actions">

@@ -8,7 +8,7 @@ const MR_PUBLIC_ROLES = [
   'delivery'   => 'Delivery',
 ];
 
-const MR_ROLE_LABELS = MR_PUBLIC_ROLES + ['admin' => 'Admin'];
+const MR_ROLE_LABELS = MR_PUBLIC_ROLES + ['admin' => 'System Admin'];
 
 const MR_VEHICLE_TYPES = [
   'motorbike'     => 'Motorbike',
